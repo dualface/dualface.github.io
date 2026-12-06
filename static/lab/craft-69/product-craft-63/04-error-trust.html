@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>04 · 容错性与用户信任 — 63 个产品打磨词</title>
+  <link rel="stylesheet" href="./assets/common.css" />
+  <style>
+    .undo-bar {
+      padding: 8px 12px; border-radius: 9px; background: var(--text); color: var(--bg);
+      display: none; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 600;
+    }
+    .undo-bar.show { display: flex; }
+    .mini-input {
+      width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border-strong);
+      background: var(--bg); color: var(--text); font-size: 12.5px; font-family: var(--sans);
+    }
+    .crash-mask {
+      position: absolute; inset: 10px; border-radius: 10px; background: rgba(244,63,94,.93);
+      color: #fff; display: none; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 14px; z-index: 4;
+    }
+    .crash-mask.show { display: flex; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="chapter-hero">
+      <div class="eyebrow">CHAPTER 04 / 08 · ERROR TOLERANCE &amp; TRUST</div>
+      <h1>容错性与用户信任</h1>
+      <p>信任建立很难，毁掉只需一次“丢稿”或“重复扣款”。这 8 个词帮你构造出“随便按也不怕搞砸”的安全感。</p>
+      <div class="term-chips">
+        <a class="term-chip" href="#t26">undo over confirm</a>
+        <a class="term-chip" href="#t27">poka-yoke</a>
+        <a class="term-chip" href="#t28">error prevention / recovery</a>
+        <a class="term-chip" href="#t29">complete state coverage</a>
+        <a class="term-chip" href="#t30">graceful degradation</a>
+        <a class="term-chip" href="#t31">idempotency</a>
+        <a class="term-chip" href="#t32">autosave / no lost work</a>
+        <a class="term-chip" href="#t33">local-first</a>
+      </div>
+    </section>
+
+    <!-- t26: undo over confirm -->
+    <article id="t26" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 对比删除邮件：烦人弹窗 vs 瞬时删除+撤销条</span>
+            <div class="seg" id="t26-seg">
+              <button data-val="confirm">❌ 每次弹确认框</button>
+              <button class="active" data-val="undo">✅ 直接删 + 5秒撤销条</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage">
+              <div id="t26-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+              <div class="undo-bar" id="t26-undo">
+                <span id="t26-undo-txt">已删除邮件</span>
+                <button class="btn" id="t26-undo-btn" style="padding:3px 9px;font-size:11.5px;">撤销 Undo</button>
+              </div>
+            </div>
+          </div>
+          <div class="controls"><button class="btn" id="t26-reset">恢复全部邮件</button></div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">26 / 63 · ERROR &amp; TRUST</div>
+            <div class="concept-title-row"><h3>undo over confirm</h3><span class="concept-zh">撤销优于确认弹窗</span></div>
+            <p class="intuition">用户习惯了盲点确认框的“确定”，弹窗往往既打断心流又防不住手滑；<strong>把操作做成可逆 + 醒目 Undo 撤销条，既快又真正安全</strong>。</p>
+            <ul class="points">
+              <li><strong>例外边界</strong>：真正不可逆的高危动作（发全员邮件、删生产库）才配用二次确认或延时发送（Gmail 的 5 秒取消发送）。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">按 undo over confirm 改造归档/删除列表项：去掉阻塞确认框，直接执行并弹出带 5 秒撤销按钮的 toast。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t27: poka-yoke -->
+    <article id="t27" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 物理级防呆：删除生产仓库门禁</span>
+            <span style="font-family:var(--mono);font-size:11px;color:var(--warn);">输入 prod-db 解锁</span>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage">
+              <div class="pane">
+                <strong style="font-size:13px;color:var(--danger);">⚠️ 永久删除数据库 <code>prod-db</code></strong>
+                <div style="font-size:11.5px;color:var(--text-muted);">借鉴日本工业“防呆插头”：在结构上让手滑不可能发生。</div>
+                <input class="mini-input" id="t27-in" placeholder="请手动输入 prod-db 以确认…" />
+                <button class="btn btn-danger" id="t27-del" disabled style="opacity:.4;cursor:not-allowed;justify-content:center;">确认永久删除</button>
+              </div>
+              <div class="hud-line" id="t27-out">未输入正确名称前，危险按钮从机制上被锁死。</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">27 / 63 · ERROR &amp; TRUST</div>
+            <div class="concept-title-row"><h3>poka-yoke</h3><span class="concept-zh">防呆设计</span></div>
+            <p class="intuition">源自丰田精益生产（如 USB-C 正反都能插、微波炉开门即停）：<strong>从交互结构上让用户根本没法犯低级错</strong>，而不是出错后再弹窗训斥。</p>
+            <ul class="points">
+              <li><strong>软件常见防呆</strong>：日期选择器自动灰掉早于出发日的返程日、高危删除要求手输仓库名、信用卡号自动分 4 位并屏蔽字母。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">给这个日期区间选择器和高危删除流加上 poka-yoke 防呆约束，从源头杜绝非法组合与误删。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t28: error prevention / recovery -->
+    <article id="t28" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 试着提交打错的邮箱 <code>alice@gmial.com</code></span>
+            <div class="seg" id="t28-seg">
+              <button data-val="bad">❌ 报错清空输入</button>
+              <button class="active" data-val="good">✅ 保原值 + 一键修正</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage">
+              <div class="pane">
+                <input class="mini-input" id="t28-in" value="alice@gmial.com" />
+                <div class="controls">
+                  <button class="btn btn-primary" id="t28-sub">提交注册</button>
+                  <button class="btn" id="t28-fix" style="display:none;color:var(--success);border-color:var(--success);">一键改为 alice@gmail.com</button>
+                </div>
+              </div>
+              <div class="hud-line" id="t28-out">点击「提交注册」对比糟糕报错 vs 可行动恢复。</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">28 / 63 · ERROR &amp; TRUST</div>
+            <div class="concept-title-row"><h3>error prevention / recovery</h3><span class="concept-zh">防错与优雅恢复</span></div>
+            <p class="intuition">好错误信息必须回答三件事：<strong>哪里错了、为什么错、点哪里能立刻修好</strong>——而且绝对不能清空用户辛辛苦苦填好的表单！</p>
+            <ul class="points">
+              <li><strong>经典细节</strong>：邮箱拼写纠偏（`gmial.com` → 一键改 `gmail.com`）、网络断开提供“重试且保留草稿”。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">重构报错体验以符合 error prevention / recovery：绝不清空用户输入，把错误码改成人话并附带一键修复或重试按钮。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t29: complete state coverage -->
+    <article id="t29" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 同一组件切换 6 种真实状态（别只设计理想态！）</span>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage">
+              <div class="seg" id="t29-seg" style="flex-wrap:wrap;">
+                <button class="active" data-val="ideal">理想态</button>
+                <button data-val="empty">空态</button>
+                <button data-val="loading">加载中</button>
+                <button data-val="partial">部分数据</button>
+                <button data-val="error">异常态</button>
+                <button data-val="overflow">极长溢出</button>
+              </div>
+              <div class="pane" id="t29-box" style="min-height:112px;justify-content:center;"></div>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">29 / 63 · ERROR &amp; TRUST</div>
+            <div class="concept-title-row"><h3>complete state coverage</h3><span class="concept-zh">全状态覆盖</span></div>
+            <p class="intuition">设计稿通常只画了“数据刚好 3 条、标题刚好 6 个字”的理想态；上线后让页面崩坏的永远是<strong>空、慢、错、缺字段和 80 字超长名</strong>。</p>
+            <ul class="points">
+              <li><strong>上线前 6 态检查表</strong>：Ideal / Empty / Loading / Partial / Error / Overflow（超长字符与极端分辨率）。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">确保这个卡片组件做到 complete state coverage：逐一补齐 empty、loading、error、partial 和超长文本截断态。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t30: graceful degradation -->
+    <article id="t30" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 注入非核心故障，看主流程是否幸存</span>
+            <div class="seg" id="t30-seg">
+              <button class="active" data-val="on">优雅降级 ON</button>
+              <button data-val="off">无降级 (整页 500)</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage" style="position:relative;">
+              <div class="split-2">
+                <div class="pane" style="border-color:rgba(34,197,94,.4);">
+                  <span style="font-size:11px;font-family:var(--mono);color:var(--success);">● CORE 核心链路</span>
+                  <strong>结账与支付 100% 正常</strong>
+                </div>
+                <div class="pane" id="t30-rec">
+                  <span style="font-size:11px;font-family:var(--mono);color:var(--success);" id="t30-rt">● AI 实时推荐</span>
+                  <strong id="t30-rb">个性化商品流</strong>
+                </div>
+              </div>
+              <div class="crash-mask" id="t30-crash">
+                <strong style="font-size:20px;font-family:var(--mono);">500 白屏崩溃</strong>
+                <span style="font-size:12px;margin-top:4px;">边缘推荐接口超时，把核心支付页一起拖死了！</span>
+              </div>
+              <button class="btn" id="t30-fault">注入故障：模拟推荐服务超时</button>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">30 / 63 · ERROR &amp; TRUST</div>
+            <div class="concept-title-row"><h3>graceful degradation</h3><span class="concept-zh">优雅降级</span></div>
+            <p class="intuition">边缘模块出错、网络变差或硬件受限时，<strong>局部降级兜底、死保核心主流程不死</strong>。</p>
+            <ul class="points">
+              <li><strong>React 实战</strong>：给非核心挂件套独立的 <code>ErrorBoundary</code>，一个图表报错绝不拖垮整个页面。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">为每个次级模块包独立错误边界与缓存兜底，落实 graceful degradation，确保核心路径永不被边缘接口拖垮。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t31: idempotency -->
+    <article id="t31" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 模拟弱网自动重试 3 次支付 ¥99</span>
+            <div class="seg" id="t31-seg">
+              <button data-val="no">❌ 无幂等键</button>
+              <button class="active" data-val="yes">✅ 带 Idempotency-Key</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <button class="btn btn-primary" id="t31-run">发起支付（模拟弱网重发 ×3）</button>
+                <span id="t31-sum" style="font-family:var(--mono);font-weight:800;font-size:15px;">实扣: ¥0</span>
+              </div>
+              <div class="pane" id="t31-log" style="font-family:var(--mono);font-size:11px;min-height:100px;color:var(--text-muted);">
+                点击左侧按钮观察 3 次相同网络请求到达服务端的后果。
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">31 / 63 · ERROR &amp; TRUST</div>
+            <div class="concept-title-row"><h3>idempotency</h3><span class="concept-zh">幂等性</span></div>
+            <p class="intuition">同一个操作执行 1 次和执行 10 次的结果完全一致——<strong>这是弱网环境下敢于自动重试与放手让用户连点的底气</strong>。</p>
+            <ul class="points">
+              <li><strong>标准做法</strong>：客户端为每次写意图生成唯一 <code>Idempotency-Key</code>（UUID），服务端首次成功后缓存结果，后续重试直接原样返回，绝不重复扣款或建重复订单。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">给这个创建订单/扣款接口补上 idempotency（客户端生成并透传 Idempotency-Key，服务端去重），保证弱网重试不产生副作用。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t32: autosave / no lost work -->
+    <article id="t32" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 随便打点字，然后点「模拟标签页崩溃」</span>
+            <div class="seg" id="t32-seg">
+              <button data-val="manual">❌ 手动保存</button>
+              <button class="active" data-val="auto">✅ 实时自动保存</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage">
+              <textarea class="mini-input" id="t32-ta" rows="4" style="resize:none;" placeholder="在这里输入你的重要会议纪要…">今晚 8 点记得复盘发布流程！</textarea>
+              <div class="controls">
+                <button class="btn btn-danger" id="t32-crash">💥 模拟页面意外崩溃刷新</button>
+                <span id="t32-st" style="font-family:var(--mono);font-size:11px;color:var(--success);margin-left:auto;">● 已自动存至本地草稿</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">32 / 63 · ERROR &amp; TRUST</div>
+            <div class="concept-title-row"><h3>autosave / no lost work</h3><span class="concept-zh">自动保存与永不丢稿</span></div>
+            <p class="intuition">写满半小时的长表单因为浏览器崩溃或误点返回瞬间清空，是<strong>最快把用户逼成一生黑的事故</strong>。</p>
+            <ul class="points">
+              <li><strong>最低成本防线</strong>：防抖实时落盘到 <code>localStorage</code> / <code>IndexedDB</code>，刷新回来自动恢复并显示“已恢复未提交草稿”。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">为长表单和编辑器加上 autosave / no lost work：输入时防抖写入本地草稿，意外关闭或刷新后自动恢复，提交成功后清理。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t33: local-first -->
+    <article id="t33" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 点右侧断网，测试能不能继续丝滑干活</span>
+            <button class="btn" id="t33-net">📶 网络: 在线</button>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage">
+              <div class="controls">
+                <input class="mini-input" id="t33-in" style="flex:1;" placeholder="断网后也试着添加一条任务…" />
+                <button class="btn btn-primary" id="t33-add">添加</button>
+              </div>
+              <div id="t33-list" style="display:flex;flex-direction:column;gap:5px;max-height:92px;overflow:auto;"></div>
+              <div class="hud-line" id="t33-hud">本地优先引擎：所有读写先落本地 DB（0ms），联网后自动同步队列。</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">33 / 63 · ERROR &amp; TRUST</div>
+            <div class="concept-title-row"><h3>local-first</h3><span class="concept-zh">本地优先架构</span></div>
+            <p class="intuition">把<strong>用户设备上的本地数据库当成主数据源</strong>，云端只做后台多端同步与备份——飞机上、地铁里照样 0ms 流畅编辑，绝不被弱网绑架。</p>
+            <ul class="points">
+              <li><strong>代表产品</strong>：Linear、Obsidian、Figma、Apple Notes；底层常配合同步引擎与 CRDT 冲突合并。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">评估是否能把核心笔记/任务模块做成 local-first：先写本地 IndexedDB/SQLite 立即响应，再由后台队列增量同步云端。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script src="./assets/common.js"></script>
+  <script>
+    (() => {
+      CRAFT.initShell('04');
+
+      // t26 undo over confirm
+      let t26Mode = 'undo', t26Last = null, t26Timer = null;
+      let t26Items = ['[周报] 产品评审纪要', '[通知] iOS 构建已就绪', '[账单] 云服务月结发票'];
+      function renderT26() {
+        const box = document.getElementById('t26-list');
+        box.innerHTML = t26Items.map((it, i) => `
+          <div class="pane" style="flex-direction:row;justify-content:space-between;align-items:center;padding:7px 10px;">
+            <span style="font-size:12.5px;">${it}</span>
+            <button class="btn" data-i="${i}" style="padding:3px 8px;font-size:11px;">删除</button>
+          </div>`).join('') || `<div class="hud-line">全部清空了，可点「撤销」或「恢复全部」</div>`;
+        box.querySelectorAll('[data-i]').forEach(b => b.addEventListener('click', () => {
+          const idx = Number(b.dataset.i);
+          if (t26Mode === 'confirm' && !window.confirm(`确定要删除「${t26Items[idx]}」吗？`)) return;
+          t26Last = { idx, val: t26Items.splice(idx, 1)[0] };
+          renderT26();
+          if (t26Mode === 'undo') {
+            const bar = document.getElementById('t26-undo');
+            document.getElementById('t26-undo-txt').textContent = `已删除「${t26Last.val.slice(0,10)}…」`;
+            bar.classList.add('show');
+            clearTimeout(t26Timer);
+            t26Timer = setTimeout(() => bar.classList.remove('show'), 5000);
+          }
+        }));
+      }
+      CRAFT.bindSeg('t26-seg', v => { t26Mode = v; });
+      document.getElementById('t26-undo-btn').addEventListener('click', () => {
+        if (!t26Last) return;
+        t26Items.splice(t26Last.idx, 0, t26Last.val);
+        t26Last = null;
+        document.getElementById('t26-undo').classList.remove('show');
+        renderT26();
+      });
+      document.getElementById('t26-reset').addEventListener('click', () => {
+        t26Items = ['[周报] 产品评审纪要', '[通知] iOS 构建已就绪', '[账单] 云服务月结发票'];
+        document.getElementById('t26-undo').classList.remove('show');
+        renderT26();
+      });
+      renderT26();
+
+      // t27 poka-yoke
+      const t27In = document.getElementById('t27-in'), t27Del = document.getElementById('t27-del');
+      t27In.addEventListener('input', () => {
+        const ok = t27In.value.trim() === 'prod-db';
+        t27Del.disabled = !ok;
+        t27Del.style.opacity = ok ? '1' : '.4';
+        t27Del.style.cursor = ok ? 'pointer' : 'not-allowed';
+        document.getElementById('t27-out').textContent = ok ? '🔓 已确认意图，危险操作解锁。' : '未输入正确名称前，危险按钮从机制上被锁死。';
+      });
+      t27Del.addEventListener('click', () => CRAFT.showToast('已通过防呆校验执行操作'));
+
+      // t28 error prevention / recovery
+      let t28Mode = 'good';
+      const t28In = document.getElementById('t28-in'), t28Fix = document.getElementById('t28-fix'), t28Out = document.getElementById('t28-out');
+      CRAFT.bindSeg('t28-seg', v => { t28Mode = v; t28Fix.style.display = 'none'; });
+      document.getElementById('t28-sub').addEventListener('click', () => {
+        if (t28In.value.includes('gmial.com')) {
+          if (t28Mode === 'bad') {
+            t28In.value = '';
+            t28Fix.style.display = 'none';
+            t28Out.textContent = '❌ Error 422: Invalid email payload（还顺手把你输入清空了！）';
+            t28Out.style.color = 'var(--danger)';
+          } else {
+            t28Fix.style.display = 'inline-flex';
+            t28Out.textContent = '💡 保留原输入：发现域名疑似拼错（gmial.com），点右侧一键修正！';
+            t28Out.style.color = 'var(--warn)';
+          }
+        } else {
+          t28Fix.style.display = 'none';
+          t28Out.textContent = `✅ 邮箱 ${t28In.value} 校验通过！`;
+          t28Out.style.color = 'var(--success)';
+        }
+      });
+      t28Fix.addEventListener('click', () => {
+        t28In.value = t28In.value.replace('gmial.com', 'gmail.com');
+        t28Fix.style.display = 'none';
+        t28Out.textContent = '✅ 已一键修正为 gmail.com，可直接提交！';
+        t28Out.style.color = 'var(--success)';
+      });
+
+      // t29 complete state coverage
+      const t29Views = {
+        ideal: `<div style="display:flex;justify-content:space-between;align-items:center;"><strong>陈明 · 产品负责人</strong><span style="color:var(--success);font-size:11px;">● 在线</span></div><div style="font-size:12px;color:var(--text-muted);">最近提交 12 次 · 负责 3 个项目</div>`,
+        empty: `<div style="text-align:center;color:var(--text-dim);font-size:12px;">还没有添加团队成员 · <strong style="color:var(--accent);">+ 邀请第一位成员</strong></div>`,
+        loading: `<div class="skel" style="height:15px;width:45%;"></div><div class="skel" style="height:12px;width:80%;"></div>`,
+        partial: `<strong>陈明</strong><div style="font-size:12px;color:var(--text-dim);">（头像加载失败显示首字「陈」，职位为空时优雅隐藏占位）</div>`,
+        error: `<div style="color:var(--danger);font-size:12px;">⚠️ 获取成员状态超时 · <button class="btn" style="padding:2px 7px;font-size:11px;" onclick="CRAFT.showToast('已触发重试')">重试</button></div>`,
+        overflow: `<div style="display:flex;justify-content:space-between;gap:8px;"><strong style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Alexandros-Constantinople-Super-Long-Name-Engineering-Director</strong><span style="flex-shrink:0;color:var(--success);font-size:11px;">● 在线</span></div><div style="font-size:11px;color:var(--text-dim);">超长名用 ellipsis 截断，绝不撑破右侧徽章！</div>`,
+      };
+      function renderT29(v) { document.getElementById('t29-box').innerHTML = t29Views[v]; }
+      CRAFT.bindSeg('t29-seg', renderT29); renderT29('ideal');
+
+      // t30 graceful degradation
+      let t30On = true, t30Fault = false;
+      function renderT30() {
+        document.getElementById('t30-crash').classList.toggle('show', !t30On && t30Fault);
+        document.getElementById('t30-rt').textContent = t30Fault ? '⚠ 已降级 · 静态热榜' : '● AI 实时推荐';
+        document.getElementById('t30-rt').style.color = t30Fault ? 'var(--warn)' : 'var(--success)';
+        document.getElementById('t30-rb').textContent = t30Fault ? '全站精选缓存兜底' : '个性化商品流';
+      }
+      CRAFT.bindSeg('t30-seg', v => { t30On = v === 'on'; renderT30(); });
+      document.getElementById('t30-fault').addEventListener('click', e => {
+        t30Fault = !t30Fault; e.target.classList.toggle('btn-primary', t30Fault); renderT30();
+      });
+
+      // t31 idempotency
+      let t31Idem = true;
+      CRAFT.bindSeg('t31-seg', v => { t31Idem = v === 'yes'; });
+      document.getElementById('t31-run').addEventListener('click', () => {
+        const log = document.getElementById('t31-log'), sum = document.getElementById('t31-sum');
+        log.innerHTML = ''; sum.textContent = '实扣: ¥0';
+        let total = 0;
+        [0, 380, 760].forEach((delay, idx) => {
+          setTimeout(() => {
+            if (!t31Idem) {
+              total += 99;
+              log.innerHTML += `<div style="color:var(--danger);">尝试 #${idx+1} POST /pay (无键) → 再次扣款 ¥99！</div>`;
+              sum.style.color = total > 99 ? 'var(--danger)' : 'var(--text)';
+            } else {
+              if (idx === 0) {
+                total = 99;
+                log.innerHTML += `<div style="color:var(--success);">尝试 #1 Key=ord_88a → 首次执行，扣款 ¥99 ✅</div>`;
+              } else {
+                log.innerHTML += `<div style="color:var(--accent);">尝试 #${idx+1} Key=ord_88a → 命中幂等缓存，直接复用首次结果（不重复扣款）</div>`;
+              }
+              sum.style.color = 'var(--success)';
+            }
+            sum.textContent = `实扣: ¥${total}`;
+          }, delay);
+        });
+      });
+
+      // t32 autosave
+      let t32Auto = true;
+      const t32Ta = document.getElementById('t32-ta'), t32St = document.getElementById('t32-st');
+      let t32Draft = t32Ta.value;
+      CRAFT.bindSeg('t32-seg', v => {
+        t32Auto = v === 'auto';
+        t32St.textContent = t32Auto ? '● 已自动存至本地草稿' : '⚠️ 未手动保存，崩溃将丢失';
+        t32St.style.color = t32Auto ? 'var(--success)' : 'var(--warn)';
+      });
+      t32Ta.addEventListener('input', () => {
+        if (t32Auto) { t32Draft = t32Ta.value; t32St.textContent = '● 刚刚自动保存 ✓'; }
+      });
+      document.getElementById('t32-crash').addEventListener('click', () => {
+        t32Ta.value = '';
+        t32St.textContent = '💥 模拟标签页崩溃重启中…'; t32St.style.color = 'var(--danger)';
+        setTimeout(() => {
+          if (t32Auto) {
+            t32Ta.value = t32Draft;
+            t32St.textContent = '✅ 重启完成：已自动恢复 100% 未提交草稿！'; t32St.style.color = 'var(--success)';
+          } else {
+            t32St.textContent = '😱 稿子全丢了！用户当场崩溃…'; t32St.style.color = 'var(--danger)';
+          }
+        }, 550);
+      });
+
+      // t33 local-first
+      let t33Online = true;
+      const t33Items = [{ text: '打磨快捷键体验', synced: true }];
+      function renderT33() {
+        document.getElementById('t33-list').innerHTML = t33Items.map(it => `
+          <div class="pane" style="flex-direction:row;justify-content:space-between;padding:6px 9px;font-size:12px;">
+            <span>${it.text}</span>
+            <span style="font-family:var(--mono);font-size:10.5px;color:${it.synced?'var(--success)':'var(--warn)'};">${it.synced?'☁️ 已同步':'💾 本地待同步'}</span>
+          </div>`).join('');
+      }
+      document.getElementById('t33-net').addEventListener('click', e => {
+        t33Online = !t33Online;
+        e.target.textContent = t33Online ? '📶 网络: 在线' : '✈️ 网络: 已断网 (离线)';
+        e.target.classList.toggle('btn-danger', !t33Online);
+        if (t33Online) {
+          const pending = t33Items.filter(x => !x.synced).length;
+          t33Items.forEach(x => x.synced = true);
+          renderT33();
+          document.getElementById('t33-hud').textContent = pending ? `✅ 重连成功！已静默把离线攒下的 ${pending} 条修改同步到云端。` : '网络已在线。';
+        } else {
+          document.getElementById('t33-hud').textContent = '✈️ 已断网！试着继续添加任务——本地优先照样 0ms 丝滑写入！';
+        }
+      });
+      document.getElementById('t33-add').addEventListener('click', () => {
+        const inp = document.getElementById('t33-in');
+        const txt = inp.value.trim() || `离线新建任务 #${t33Items.length + 1}`;
+        t33Items.unshift({ text: txt, synced: t33Online });
+        inp.value = '';
+        renderT33();
+      });
+      renderT33();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>07 · 产品判断与打磨 — 63 个产品打磨词</title>
+  <link rel="stylesheet" href="./assets/common.css" />
+</head>
+<body>
+  <main class="container">
+    <section class="chapter-hero">
+      <div class="eyebrow">CHAPTER 07 / 08 · PRODUCT JUDGMENT &amp; CRAFT</div>
+      <h1>产品判断与打磨</h1>
+      <p>决定一个产品是“堆功能的工具”还是“让人爱不释手的杰作”的，往往不是代码量，而是这 11 个产品品味与决策心法。</p>
+      <div class="term-chips">
+        <a class="term-chip" href="#t47">job to be done</a>
+        <a class="term-chip" href="#t48">time to value / aha moment</a>
+        <a class="term-chip" href="#t49">pit of success</a>
+        <a class="term-chip" href="#t50">sensible defaults</a>
+        <a class="term-chip" href="#t51">escape hatch</a>
+        <a class="term-chip" href="#t52">low floor, high ceiling</a>
+        <a class="term-chip" href="#t53">paper cuts</a>
+        <a class="term-chip" href="#t54">friction log</a>
+        <a class="term-chip" href="#t55">Kano model (delighter)</a>
+        <a class="term-chip" href="#t56">peak-end rule</a>
+        <a class="term-chip" href="#t57">dogfooding</a>
+      </div>
+    </section>
+
+    <!-- t47: job to be done -->
+    <article id="t47" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 同一需求：按“功能思维” vs “JTBD 任务思维”设计</span>
+            <div class="seg" id="t47-seg">
+              <button data-val="feat">❌ 卖电钻参数</button>
+              <button class="active" data-val="jtbd">✅ 帮用户挂好一幅画</button>
+            </div>
+          </div>
+          <div class="stage-viewport"><div class="pad-stage" id="t47-box"></div></div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">47 / 63 · PRODUCT JUDGMENT</div>
+            <div class="concept-title-row"><h3>job to be done</h3><span class="concept-zh">待办任务 (JTBD)</span></div>
+            <p class="intuition">用户不是想买一把 6mm 电钻，而是<strong>雇佣你的产品帮他在墙上打一个 6mm 的洞（甚至只是把画稳稳挂上去）</strong>。</p>
+            <ul class="points">
+              <li><strong>提问公式</strong>：“当用户处于 [场景] 时，他们想完成 [进度]，最终达成 [结果]。” 围绕 Job 设计而不是堆砌 Feature 列表。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">先用 job to be done 审视这个需求：用户真正想完成的结果是什么？有没有比新增一堆配置开关更直接的解法？</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t48: time to value / aha moment -->
+    <article id="t48" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 新用户留存漏斗对比</span>
+            <div class="seg" id="t48-seg">
+              <button data-val="slow">❌ 先填 7 步表再试用 (4 分钟)</button>
+              <button class="active" data-val="fast">✅ 免登录 15 秒直达 Aha</button>
+            </div>
+          </div>
+          <div class="stage-viewport"><canvas id="canvas-t48"></canvas></div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">48 / 63 · PRODUCT JUDGMENT</div>
+            <div class="concept-title-row"><h3>time to value / aha moment</h3><span class="concept-zh">首次价值时间与顿悟时刻</span></div>
+            <p class="intuition"><strong>TTV</strong> 是从打开产品到第一次体验到核心魔法（<strong>Aha Moment</strong>）的耗时——每多挡一道注册墙或调查问卷，就会流失一半新用户。</p>
+            <ul class="points">
+              <li><strong>做法</strong>：先给可玩沙盒/预置示例让用户爽到，在用户准备“保存成果”那一刻再引导注册。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">压缩新用户的 time to value：把非必要资料填写挪到体验完核心 aha moment 之后，首屏直接提供一键体验模板。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t49: pit of success -->
+    <article id="t49" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 物理隐喻：小球（用户）顺着阻力最小路径会滚去哪？</span>
+            <div class="seg" id="t49-seg">
+              <button data-val="fail">❌ 默认踩坑坡</button>
+              <button class="active" data-val="pit">✅ 成功之坑 (Pit of Success)</button>
+            </div>
+          </div>
+          <div class="stage-viewport"><canvas id="canvas-t49"></canvas></div>
+          <div class="controls"><button class="btn btn-primary" id="t49-drop">释放小球重播</button></div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">49 / 63 · PRODUCT JUDGMENT</div>
+            <div class="concept-title-row"><h3>pit of success</h3><span class="concept-zh">成功之坑</span></div>
+            <p class="intuition">好的产品和 API 设计让用户<strong>“哪怕什么文档都不看、顺手按最懒的方式用，也会自然而然跌进正确、安全的结果里”</strong>。</p>
+            <ul class="points">
+              <li><strong>反面教材</strong>：必须看 10 页文档、小心翼翼避开 5 个暗坑才能用对的工具。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">按 pit of success 重新设计默认流和 API：让最省力、最直觉的用法默认就是安全且符合最佳实践的。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t50: sensible defaults -->
+    <article id="t50" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 新建部署配置：全留空拷问 vs 开箱即用</span>
+            <div class="seg" id="t50-seg">
+              <button data-val="empty">❌ 全部留空让用户填</button>
+              <button class="active" data-val="smart">✅ 明智默认值 (1 键启动)</button>
+            </div>
+          </div>
+          <div class="stage-viewport"><div class="pad-stage" id="t50-box"></div></div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">50 / 63 · PRODUCT JUDGMENT</div>
+            <div class="concept-title-row"><h3>sensible defaults</h3><span class="concept-zh">明智默认值</span></div>
+            <p class="intuition">90% 的用户永远不会去改默认设置。<strong>替用户做好深思熟虑的默认决定</strong>，是减少决策疲劳最有诚意的体贴。</p>
+            <ul class="points">
+              <li><strong>原则</strong>：能自动探测（时区、语言、主题、网络区域）就绝不问用户；选对 80% 场景的最佳配置作为默认值。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">给所有配置项补齐 sensible defaults（自动探测环境并预填最佳实践值），让用户不改任何参数就能一键跑通。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t51: escape hatch -->
+    <article id="t51" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 可视化筛选器 + 专家 Raw SQL 逃生舱</span>
+            <div class="seg" id="t51-seg">
+              <button class="active" data-val="gui">可视化简单模式</button>
+              <button data-val="raw">⚡ 逃生舱: 原始 SQL</button>
+            </div>
+          </div>
+          <div class="stage-viewport"><div class="pad-stage" id="t51-box"></div></div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">51 / 63 · PRODUCT JUDGMENT</div>
+            <div class="concept-title-row"><h3>escape hatch</h3><span class="concept-zh">逃生舱 / 专家出口</span></div>
+            <p class="intuition">高度封装和“帮用户做决定”很爽，但总有 5% 的极端高级需求超出了抽象范围——<strong>留一个直通底层的专家出口（Raw SQL / JSON / CLI / 自定义 CSS）</strong>，高手才不会被憋死。</p>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">保留简洁可视化配置的同时，给高级用户留一个 escape hatch（可切换编辑原始 JSON / 表达式），避免抽象把专家锁死。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t52: low floor, high ceiling -->
+    <article id="t52" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 三类产品的上手门槛 vs 能力上限曲线</span>
+            <div class="seg" id="t52-seg">
+              <button data-val="toy">玩具工具</button>
+              <button data-val="steep">硬核极客工具</button>
+              <button class="active" data-val="great">伟大工具 (低门槛+高上限)</button>
+            </div>
+          </div>
+          <div class="stage-viewport"><canvas id="canvas-t52"></canvas></div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">52 / 63 · PRODUCT JUDGMENT</div>
+            <div class="concept-title-row"><h3>low floor, high ceiling</h3><span class="concept-zh">低门槛，高上限</span></div>
+            <p class="intuition">像 Excel、Figma、VS Code 一样：<strong>新手 5 分钟就能做出有用东西（低门槛），专家钻研 5 年依然探索不完天花板（高上限）</strong>。</p>
+            <ul class="points">
+              <li><strong>实现组合拳</strong>：<code>sensible defaults</code> + <code>progressive disclosure</code> 降低地板，<code>keyboard-first</code> + <code>escape hatch</code> 抬高天花板。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">不要为了讨好新手砍掉专业能力，请用 low floor, high ceiling 思路分层：默认傻瓜开箱即用，进阶提供快捷键与脚本扩展。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t53: paper cuts -->
+    <article id="t53" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 点下面那些“小毛病”，看用户耐心血条怎么掉光</span>
+            <button class="btn" id="t53-heal">补满耐心血条</button>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;margin-bottom:4px;">
+                  <span>用户好感血条 (Goodwill HP)</span>
+                  <span id="t53-hp-lbl" style="color:var(--success);font-weight:700;">100 / 100</span>
+                </div>
+                <div class="meter-bar"><div class="meter-fill" id="t53-bar" style="width:100%;background:var(--success);"></div></div>
+              </div>
+              <div id="t53-cuts" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <button class="btn" data-d="18">✂️ 按 ESC 关不掉弹窗 (-18)</button>
+                <button class="btn" data-d="18">✂️ 刷新后丢掉筛选排序 (-18)</button>
+                <button class="btn" data-d="18">✂️ 复制文本带多余空格 (-18)</button>
+                <button class="btn" data-d="18">✂️ 按钮每次卡顿 400ms (-18)</button>
+                <button class="btn" data-d="18">✂️ 切回页面光标丢焦点 (-18)</button>
+                <button class="btn" data-d="18">✂️ 报错只显示 Unknown Error (-18)</button>
+              </div>
+              <div class="hud-line" id="t53-msg">每一个单独看都是 P3 小问题，但叠在一起就是“凌迟式劝退”！</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">53 / 63 · PRODUCT JUDGMENT</div>
+            <div class="concept-title-row"><h3>paper cuts</h3><span class="concept-zh">微小割手体验</span></div>
+            <p class="intuition">Death by a thousand paper cuts：<strong>单看微不足道、排不进大需求池的微小毛刺，每天扎用户 20 下，最终默默把人扎跑</strong>。</p>
+            <ul class="points">
+              <li><strong>顶级团队习惯</strong>：定期留出“Paper Cut Sprint / Quality Friday”，专门成批消灭这些 10 分钟就能修好的小膈应。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">帮我做一次 paper cuts 扫雷：检查焦点管理、ESC 关闭、复制多余空白、筛选态持久化这些微小割手细节。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t54: friction log -->
+    <article id="t54" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 亲手演练：给 3 步新用户旅程打摩擦标记</span>
+            <span id="t54-score" style="font-family:var(--mono);font-size:11.5px;color:var(--warn);">发现 2 处摩擦</span>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage" id="t54-list"></div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">54 / 63 · PRODUCT JUDGMENT</div>
+            <div class="concept-title-row"><h3>friction log</h3><span class="concept-zh">摩擦日志</span></div>
+            <p class="intuition">像第一次用产品的新人一样从头走到尾，<strong>实时记下每一处让你愣住 2 秒、皱眉、多点一次或去查文档的瞬间</strong>——比事后回忆真实十倍。</p>
+            <ul class="points">
+              <li><strong>Google / Stripe 经典做法</strong>：新入职员工第一周必交一份 Friction Log，趁他们还没对产品缺陷“脱敏”前抓出最真实的阻力。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">请假装你是第一次接触这个产品的新手，走一遍核心流程并输出一份按严重度分级的 friction log（🟢顺畅 / 🟡卡顿 / 🔴阻塞）。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t55: Kano model (delighter) -->
+    <article id="t55" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 卡诺三曲线 + 拖动时间滑块看“惊喜退化”</span>
+            <span id="t55-yr" style="font-family:var(--mono);font-size:11.5px;color:var(--accent);">第 1 年</span>
+          </div>
+          <div class="stage-viewport"><canvas id="canvas-t55"></canvas></div>
+          <div class="controls">
+            <span style="font-size:11.5px;color:var(--text-dim);">时间推移:</span>
+            <input type="range" id="t55-slider" min="0" max="100" value="0" style="flex:1;" />
+            <span id="t55-note" style="font-family:var(--mono);font-size:11px;color:var(--text-muted);">今日惊喜 → 几年后变基本功</span>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">55 / 63 · PRODUCT JUDGMENT</div>
+            <div class="concept-title-row"><h3>Kano model (delighter)</h3><span class="concept-zh">卡诺模型与惊喜点</span></div>
+            <p class="intuition">功能分三类：<strong>必备型</strong>（没有就骂街，有也不夸）、<strong>期望型</strong>（越快越好）、<strong>惊喜型 Delighter</strong>（没期待但突然出现会让人发推安利）。</p>
+            <ul class="points">
+              <li><strong>残酷规律</strong>：惊喜点会随时间下沉——十年前“自动保存”是惊喜，今天没有就是事故。务必先保住必备型，再点缀 1–2 个惊喜点。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">用 Kano model 排个优先级：哪些是漏掉就会崩盘的 must-be，哪 1–2 个低成本细节可以做成让人惊喜的 delighter？</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t56: peak-end rule -->
+    <article id="t56" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 同样平均分的两段体验：大脑只记住「峰值」和「结尾」</span>
+            <div class="seg" id="t56-seg">
+              <button data-val="badend">❌ 开头很好，结尾翻车</button>
+              <button class="active" data-val="goodend">✅ 精心打磨峰值与结尾</button>
+            </div>
+          </div>
+          <div class="stage-viewport"><canvas id="canvas-t56"></canvas></div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">56 / 63 · PRODUCT JUDGMENT</div>
+            <div class="concept-title-row"><h3>peak-end rule</h3><span class="concept-zh">峰终定律</span></div>
+            <p class="intuition">诺奖得主丹尼尔·卡尼曼发现：人们对一段体验的记忆<strong>不是全程平均分，而是由最强烈的情绪峰值（Peak）和结尾时刻（End）主导</strong>。</p>
+            <ul class="points">
+              <li><strong>发力点</strong>：把最精致的微交互和温暖反馈砸在<strong>任务完成的收尾一刻</strong>（发版成功、清空收件箱、导出完成），并绝不让流程死在丑陋的报错结尾。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">利用 peak-end rule 重点打磨流程的“完成收尾页”：给清晰成果摘要、轻盈动效和顺手的下一步出口。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t57: dogfooding -->
+    <article id="t57" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 对比发现缺陷的闭环速度</span>
+            <div class="seg" id="t57-seg">
+              <button data-val="no">❌ 团队自己不用</button>
+              <button class="active" data-val="yes">✅ 深度 Dogfooding</button>
+            </div>
+          </div>
+          <div class="stage-viewport"><canvas id="canvas-t57"></canvas></div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">57 / 63 · PRODUCT JUDGMENT</div>
+            <div class="concept-title-row"><h3>dogfooding</h3><span class="concept-zh">吃自己的狗粮（自用自测）</span></div>
+            <p class="intuition">研发与产品团队每天拿自己的产品干真实的工作——<strong>当你自己被那个卡顿按钮每天气三次，下午你就忍不住把它修好了</strong>。</p>
+            <ul class="points">
+              <li><strong>警惕盲区</strong>：自用极擅长抓性能、流畅度和高频痛点，但容易对新手门槛“脱敏”，需配合外部新用户的 <code>friction log</code> 互补。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">设计一套 dogfooding 反馈捷径（如内测版摇一摇/快捷键一键截屏提 Issue），把团队日常自用发现的痛点秒变任务卡。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script src="./assets/common.js"></script>
+  <script>
+    (() => {
+      CRAFT.initShell('07');
+
+      // t47 JTBD (interactive hang-picture workflow)
+      function renderT47(m) {
+        const box = document.getElementById('t47-box');
+        if (m === 'feat') {
+          box.innerHTML = `<div class="pane" style="font-size:12px;gap:6px;">
+              <strong>🔧 电钻参数配置面板</strong>
+              <label style="display:flex;justify-content:space-between;gap:8px;">转速 RPM <input type="range" min="500" max="2400" value="1800" /></label>
+              <label style="display:flex;justify-content:space-between;gap:8px;">扭矩档位 <input type="range" min="1" max="18" value="9" /></label>
+              <button class="btn" onclick="CRAFT.showToast('还得自己找水平仪、挑膨胀管、扫墙灰…')">继续配钻头规格…</button>
+            </div><div class="hud-line">❌ 用户其实不想学电钻工程——他只想把画稳稳挂正。</div>`;
+        } else {
+          box.innerHTML = `<div class="pane" style="border-color:var(--accent);align-items:center;gap:8px;">
+              <div id="t47-frame" style="width:130px;height:66px;border:3px solid var(--accent);border-radius:8px;display:grid;place-items:center;font-weight:700;font-size:13px;transform:rotate(-8deg);transition:transform .5s cubic-bezier(.16,1,.3,1);background:color-mix(in srgb,var(--accent) 12%,var(--bg-card));">🖼️ 客厅挂画</div>
+              <button class="btn btn-primary" id="t47-hang">一键水平无痕挂画 ✓</button>
+            </div><div class="hud-line" id="t47-hud">✅ 围绕最终结果设计：点上方按钮体验 0.5 秒调平上墙！</div>`;
+          document.getElementById('t47-hang')?.addEventListener('click', () => {
+            document.getElementById('t47-frame').style.transform = 'rotate(0deg) scale(1.04)';
+            document.getElementById('t47-hud').textContent = '✨ 水平自动贴合完成！根本不需要打孔和研究扭矩。';
+            document.getElementById('t47-hud').style.color = 'var(--success)';
+          });
+        }
+      }
+      CRAFT.bindSeg('t47-seg', renderT47); renderT47('jtbd');
+
+      // t48 TTV Animated Funnel Particle Canvas
+      const t48Canvas = document.getElementById('canvas-t48');
+      const t48 = { mode: 'fast', dots: [], survived: 0, dropped: 0, spawnAcc: 0 };
+      function resetT48() { t48.dots = []; t48.survived = 0; t48.dropped = 0; }
+      CRAFT.bindSeg('t48-seg', v => { t48.mode = v; resetT48(); });
+
+      // t49 Pit of Success canvas
+      const t49Canvas = document.getElementById('canvas-t49');
+      const t49 = { mode: 'pit', p: 0 };
+      CRAFT.bindSeg('t49-seg', v => { t49.mode = v; t49.p = 0; });
+      document.getElementById('t49-drop').addEventListener('click', () => { t49.p = 0; });
+
+      // t50 sensible defaults (animated deploy steps!)
+      let t50Timer = null;
+      function renderT50(m) {
+        clearTimeout(t50Timer);
+        const box = document.getElementById('t50-box');
+        if (m === 'empty') {
+          box.innerHTML = `<div class="pane" style="font-size:12px;gap:6px;">
+              <div>区域: <span style="color:var(--danger)">[必选]</span> · 规格: <span style="color:var(--danger)">[必填]</span> · HTTPS: <span style="color:var(--danger)">[未配]</span> · 备份: <span style="color:var(--danger)">[未配]</span></div>
+              <button class="btn btn-danger" id="t50-try">尝试部署</button>
+              <div id="t50-msg" style="font-family:var(--mono);font-size:11px;color:var(--text-dim);">点一下试试：全是必填项，新手直接被劝退</div>
+            </div>`;
+          document.getElementById('t50-try')?.addEventListener('click', () => {
+            document.getElementById('t50-msg').textContent = '❌ 报错：请先手动填写 6 项底层基础设施参数！';
+            document.getElementById('t50-msg').style.color = 'var(--danger)';
+          });
+        } else {
+          box.innerHTML = `<div class="pane" style="font-size:12px;gap:8px;border-color:var(--success);">
+              <div>已自动探测配好：<strong>东京节点 · 自动 HTTPS · 每日备份</strong></div>
+              <div class="meter-bar"><div class="meter-fill" id="t50-bar" style="width:0%;background:var(--success);"></div></div>
+              <div class="controls"><button class="btn btn-primary" id="t50-go">🚀 一键部署</button><span id="t50-msg" style="font-family:var(--mono);font-size:11px;color:var(--text-muted);">零配置直接跑通</span></div>
+            </div>`;
+          document.getElementById('t50-go')?.addEventListener('click', () => {
+            const bar = document.getElementById('t50-bar'), msg = document.getElementById('t50-msg');
+            bar.style.width = '35%'; msg.textContent = '1/3 分配就近东京节点…';
+            t50Timer = setTimeout(() => {
+              bar.style.width = '75%'; msg.textContent = '2/3 签发免费 TLS 证书…';
+              t50Timer = setTimeout(() => { bar.style.width = '100%'; msg.textContent = '✅ 已上线 https://app.dev！'; msg.style.color = 'var(--success)'; }, 420);
+            }, 380);
+          });
+        }
+      }
+      CRAFT.bindSeg('t50-seg', renderT50); renderT50('smart');
+
+      // t51 escape hatch
+      function renderT51(m) {
+        document.getElementById('t51-box').innerHTML = m === 'gui'
+          ? `<div class="pane" style="gap:8px;">
+              <div style="font-size:12px;color:var(--text-muted);">简单可视化条件（覆盖 95% 日常筛选）：</div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;font-size:12px;">
+                <span class="term-chip">状态 = 进行中</span><span class="term-chip">优先级 ≥ P1</span>
+              </div>
+            </div>`
+          : `<div class="pane" style="font-family:var(--mono);font-size:11.5px;border-color:var(--accent);">
+              <div style="color:var(--accent);">-- 专家逃生舱：直写任意复杂嵌套条件</div>
+              <div>WHERE status = 'active' AND (priority IN ('P0','P1') OR updated_at &lt; NOW() - INTERVAL '7 days')</div>
+            </div>`;
+      }
+      CRAFT.bindSeg('t51-seg', renderT51); renderT51('gui');
+
+      // t52 low floor high ceiling canvas
+      const t52Canvas = document.getElementById('canvas-t52');
+      let t52Mode = 'great';
+      CRAFT.bindSeg('t52-seg', v => { t52Mode = v; });
+
+      // t53 paper cuts
+      let t53Hp = 100;
+      function updateT53(msg) {
+        const bar = document.getElementById('t53-bar'), lbl = document.getElementById('t53-hp-lbl');
+        bar.style.width = t53Hp + '%';
+        bar.style.background = t53Hp > 50 ? 'var(--success)' : (t53Hp > 20 ? 'var(--warn)' : 'var(--danger)');
+        lbl.textContent = `${t53Hp} / 100`;
+        lbl.style.color = t53Hp > 50 ? 'var(--success)' : (t53Hp > 20 ? 'var(--warn)' : 'var(--danger)');
+        document.getElementById('t53-msg').textContent = t53Hp === 0 ? '💀 血条归零！没有任何一次大 Bug，用户却默默卸载换了竞品！' : msg;
+      }
+      document.getElementById('t53-cuts').querySelectorAll('button').forEach(b => {
+        b.addEventListener('click', () => {
+          t53Hp = Math.max(0, t53Hp - Number(b.dataset.d));
+          b.style.opacity = '.55';
+          updateT53(`挨了一刀：${b.textContent}`);
+        });
+      });
+      document.getElementById('t53-heal').addEventListener('click', () => {
+        t53Hp = 100;
+        document.getElementById('t53-cuts').querySelectorAll('button').forEach(b => b.style.opacity = '1');
+        updateT53('已开启 Paper Cut Sprint，逐个修掉这些微小割手点！');
+      });
+
+      // t54 friction log
+      const fSteps = [
+        { title: '1. 访问官网并点击免费试用', lvl: 0 },
+        { title: '2. 配置第一个 API Key（文档里路径已过时）', lvl: 2 },
+        { title: '3. 跑通第一条请求（报错没提示缺 Header）', lvl: 1 },
+      ];
+      const fBadge = [['🟢 顺畅', 'var(--success)'], ['🟡 小摩擦', 'var(--warn)'], ['🔴 严重阻塞', 'var(--danger)']];
+      function renderT54() {
+        const box = document.getElementById('t54-list');
+        box.innerHTML = fSteps.map((s, i) => `
+          <div class="pane" style="flex-direction:row;justify-content:space-between;align-items:center;padding:8px 10px;">
+            <span style="font-size:12px;">${s.title}</span>
+            <button class="btn" data-fi="${i}" style="font-size:11px;padding:3px 8px;color:${fBadge[s.lvl][1]};border-color:${fBadge[s.lvl][1]};">${fBadge[s.lvl][0]}</button>
+          </div>`).join('') + `<div class="hud-line">点击右侧标签循环切换严重度——真实记录每一步的卡顿。</div>`;
+        const bad = fSteps.filter(x => x.lvl > 0).length;
+        document.getElementById('t54-score').textContent = `记录了 ${bad} 处待消除摩擦`;
+        box.querySelectorAll('[data-fi]').forEach(b => b.addEventListener('click', () => {
+          const i = Number(b.dataset.fi);
+          fSteps[i].lvl = (fSteps[i].lvl + 1) % 3;
+          renderT54();
+        }));
+      }
+      renderT54();
+
+      // t55 Kano canvas + slider
+      const t55Canvas = document.getElementById('canvas-t55');
+      const t55Slider = document.getElementById('t55-slider');
+      t55Slider.addEventListener('input', () => {
+        const yr = 1 + Math.round(Number(t55Slider.value) / 20);
+        document.getElementById('t55-yr').textContent = `第 ${yr} 年`;
+      });
+
+      // t56 Peak-end canvas
+      const t56Canvas = document.getElementById('canvas-t56');
+      let t56Mode = 'goodend';
+      CRAFT.bindSeg('t56-seg', v => { t56Mode = v; });
+
+      // t57 dogfooding animated feedback loop canvas
+      const t57Canvas = document.getElementById('canvas-t57');
+      const t57 = { mode: 'yes', angle: 0, fixes: 0 };
+      CRAFT.bindSeg('t57-seg', v => { t57.mode = v; t57.angle = 0; t57.fixes = 0; });
+
+      // Master RAF loop for Chapter 07 canvases (visibility-aware + theme tokens!)
+      const isT48Vis = CRAFT.observeVisibility(t48Canvas, { onEnter: resetT48 });
+      const isT49Vis = CRAFT.observeVisibility(t49Canvas, { onEnter: () => { t49.p = 0; } });
+      const isT52Vis = CRAFT.observeVisibility(t52Canvas);
+      const isT55Vis = CRAFT.observeVisibility(t55Canvas);
+      const isT56Vis = CRAFT.observeVisibility(t56Canvas);
+      const isT57Vis = CRAFT.observeVisibility(t57Canvas, { onEnter: () => { t57.angle = 0; } });
+
+      let last = performance.now();
+      function loop(now) {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        const C = CRAFT.themeColors();
+
+        // t48 TTV Funnel particle animation
+        if (isT48Vis()) {
+          const { ctx, w, h } = CRAFT.setupHiDPI(t48Canvas);
+          ctx.clearRect(0, 0, w, h);
+          const gates = t48.mode === 'slow' ? [0.22, 0.36, 0.50, 0.64, 0.78] : [0.42];
+          if (!CRAFT.state.reducedMotion) {
+            t48.spawnAcc += dt;
+            if (t48.spawnAcc > 0.14 && t48.dots.length < 36) {
+              t48.spawnAcc = 0;
+              t48.dots.push({ x: 18, y: 55 + Math.random() * (h - 90), vx: 115 + Math.random() * 25, vy: 0, dead: false, gateIdx: 0 });
+            }
+            for (let i = t48.dots.length - 1; i >= 0; i--) {
+              const d = t48.dots[i];
+              d.x += d.vx * dt; d.y += d.vy * dt;
+              if (!d.dead && d.gateIdx < gates.length && d.x >= w * gates[d.gateIdx]) {
+                d.gateIdx++;
+                const dropRate = t48.mode === 'slow' ? 0.30 : 0.25;
+                if (Math.random() < dropRate) { d.dead = true; d.vx = -25; d.vy = 95; t48.dropped++; }
+              }
+              if (d.x > w - 24 && !d.dead) { t48.survived++; t48.dots.splice(i, 1); continue; }
+              if (d.y > h + 15 || d.x < -10) t48.dots.splice(i, 1);
+            }
+          }
+          // Draw friction walls
+          gates.forEach((g, idx) => {
+            const gx = w * g;
+            ctx.strokeStyle = t48.mode === 'slow' ? C.danger : C.a1;
+            ctx.setLineDash([4, 4]); ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(gx, 38); ctx.lineTo(gx, h - 20); ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.fillStyle = C.dim; ctx.font = '600 9.5px ui-monospace, monospace';
+            ctx.fillText(t48.mode === 'slow' ? `关卡${idx + 1}` : '可玩沙盒', gx - 16, h - 8);
+          });
+          // Goal zone
+          ctx.fillStyle = C.isLight ? 'rgba(22,163,74,0.12)' : 'rgba(34,197,94,0.14)';
+          ctx.fillRect(w - 64, 34, 52, h - 48);
+          ctx.fillStyle = C.success; ctx.font = '700 11px ui-monospace, monospace';
+          ctx.fillText('✨Aha', w - 58, h * 0.54);
+
+          t48.dots.forEach(d => {
+            ctx.fillStyle = d.dead ? C.danger : C.a7;
+            ctx.beginPath(); ctx.arc(d.x, d.y, 4.5, 0, Math.PI * 2); ctx.fill();
+          });
+          ctx.fillStyle = t48.mode === 'slow' ? C.danger : C.success;
+          ctx.font = '700 11px ui-monospace, monospace';
+          ctx.fillText(
+            t48.mode === 'slow'
+              ? `5 道注册拦路墙 · 已流失 ${t48.dropped} / 抵达 Aha ${t48.survived}`
+              : `15 秒沙盒直达 · 抵达 Aha ${t48.survived} (转化远高于注册墙!)`,
+            12, 22
+          );
+        }
+
+        // t49 Pit of Success
+        if (isT49Vis()) {
+          const { ctx, w, h } = CRAFT.setupHiDPI(t49Canvas);
+          if (!CRAFT.state.reducedMotion) t49.p = Math.min(1, t49.p + dt * 0.65); else t49.p = 1;
+          ctx.clearRect(0, 0, w, h);
+          const curveY = xNorm => t49.mode === 'pit'
+            ? 50 + Math.sin(xNorm * Math.PI) * 115
+            : 170 - Math.sin(xNorm * Math.PI) * 110;
+
+          ctx.strokeStyle = t49.mode === 'pit' ? C.success : C.danger;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          for (let i = 0; i <= 60; i++) {
+            const xn = i / 60, x = 24 + xn * (w - 48), y = curveY(xn);
+            i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+          }
+          ctx.stroke();
+
+          const ease = 1 - Math.pow(1 - t49.p, 3);
+          const bxNorm = t49.mode === 'pit' ? 0.14 + ease * 0.36 : 0.44 + ease * 0.46;
+          const bx = 24 + bxNorm * (w - 48), by = curveY(bxNorm) - 12;
+          ctx.fillStyle = C.a7;
+          ctx.beginPath(); ctx.arc(bx, by, 10, 0, Math.PI * 2); ctx.fill();
+
+          ctx.fillStyle = t49.mode === 'pit' ? C.success : C.danger;
+          ctx.font = '700 11.5px ui-monospace, monospace';
+          ctx.fillText(t49.mode === 'pit' ? '✅ 默认顺着重力自然落入「正确且安全」的坑底' : '❌ 稍不留神就滑落进「误操作/漏洞」深渊', 14, 24);
+        }
+
+        // t52 Low floor high ceiling
+        if (isT52Vis()) {
+          const { ctx, w, h } = CRAFT.setupHiDPI(t52Canvas);
+          ctx.clearRect(0, 0, w, h);
+          ctx.strokeStyle = C.axis; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(36, 22); ctx.lineTo(36, h - 26); ctx.lineTo(w - 20, h - 26); ctx.stroke();
+          ctx.fillStyle = C.muted; ctx.font = '600 10px ui-monospace, monospace';
+          ctx.fillText('能力上限 ↑', 42, 30); ctx.fillText('投入学习时间 →', w - 108, h - 10);
+
+          const dimCurve = C.isLight ? 'rgba(15,23,42,0.22)' : 'rgba(148,163,184,0.3)';
+          const drawCurve = (fn, color, thick, label) => {
+            ctx.strokeStyle = color; ctx.lineWidth = thick;
+            ctx.beginPath();
+            for (let i = 0; i <= 50; i++) {
+              const t = i / 50;
+              const x = 36 + t * (w - 64);
+              const y = (h - 28) - fn(t) * (h - 62);
+              i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+            }
+            ctx.stroke();
+            ctx.fillStyle = color; ctx.font = '700 11px ui-monospace, monospace';
+            const ly = (h - 28) - fn(0.95) * (h - 62);
+            ctx.fillText(label, w - 165, Math.max(44, ly - 8));
+          };
+
+          drawCurve(t => 0.35 * (1 - Math.exp(-8 * t)), t52Mode === 'toy' ? C.warn : dimCurve, t52Mode === 'toy' ? 3.5 : 1.5, '玩具 (快见顶)');
+          drawCurve(t => Math.pow(t, 2.8) * 0.9, t52Mode === 'steep' ? C.danger : dimCurve, t52Mode === 'steep' ? 3.5 : 1.5, '极客 (新手劝退)');
+          drawCurve(t => 0.32 + 0.64 * Math.pow(t, 0.7), t52Mode === 'great' ? C.success : dimCurve, t52Mode === 'great' ? 3.5 : 1.5, '低门槛 + 高上限');
+        }
+
+        // t55 Kano model
+        if (isT55Vis()) {
+          const { ctx, w, h } = CRAFT.setupHiDPI(t55Canvas);
+          const decay = Number(t55Slider.value) / 100;
+          ctx.clearRect(0, 0, w, h);
+          const cx = w * 0.5, cy = h * 0.52;
+          ctx.strokeStyle = C.axis; ctx.lineWidth = 1.5;
+          ctx.beginPath(); ctx.moveTo(20, cy); ctx.lineTo(w - 20, cy); ctx.moveTo(cx, 16); ctx.lineTo(cx, h - 16); ctx.stroke();
+          ctx.fillStyle = C.muted; ctx.font = '600 10px ui-monospace, monospace';
+          ctx.fillText('满意度 ↑', cx + 6, 26); ctx.fillText('功能完成度 →', w - 88, cy - 6);
+
+          ctx.strokeStyle = C.danger; ctx.lineWidth = 2.5;
+          ctx.beginPath();
+          for (let i = 0; i <= 40; i++) {
+            const x = -1 + (i / 40) * 2;
+            const y = -Math.exp(-2.2 * (x + 0.35)) * 0.85;
+            const px = cx + x * (w * 0.4), py = cy - y * (h * 0.38);
+            i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+          }
+          ctx.stroke();
+
+          ctx.strokeStyle = C.a1; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(cx - w * 0.36, cy + h * 0.34); ctx.lineTo(cx + w * 0.36, cy - h * 0.34); ctx.stroke();
+
+          ctx.strokeStyle = C.a7; ctx.lineWidth = 3.2;
+          ctx.beginPath();
+          for (let i = 0; i <= 40; i++) {
+            const x = -1 + (i / 40) * 2;
+            const delight = Math.exp(2.2 * (x - 0.35)) * 0.85;
+            const mustbe = -Math.exp(-2.2 * (x + 0.35)) * 0.85;
+            const y = delight * (1 - decay) + mustbe * decay;
+            const px = cx + x * (w * 0.4), py = cy - y * (h * 0.38);
+            i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+          }
+          ctx.stroke();
+
+          ctx.font = '700 10.5px ui-monospace, monospace';
+          ctx.fillStyle = C.a7; ctx.fillText(decay > 0.65 ? '昔日惊喜 → 已沉为必备项!' : '✨ Delighter (惊喜型)', 18, 28);
+          ctx.fillStyle = C.a1; ctx.fillText('Performance (越多越爽)', 18, 44);
+          ctx.fillStyle = C.danger; ctx.fillText('Must-be (没有就骂街)', 18, 60);
+        }
+
+        // t56 Peak-End Rule
+        if (isT56Vis()) {
+          const { ctx, w, h } = CRAFT.setupHiDPI(t56Canvas);
+          ctx.clearRect(0, 0, w, h);
+          const pts = t56Mode === 'goodend'
+            ? [0.45, 0.52, 0.38, 0.86, 0.55, 0.90]
+            : [0.85, 0.82, 0.72, 0.65, 0.55, 0.14];
+          ctx.strokeStyle = C.grid; ctx.setLineDash([4, 4]);
+          ctx.beginPath(); ctx.moveTo(20, h * 0.5); ctx.lineTo(w - 20, h * 0.5); ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.strokeStyle = t56Mode === 'goodend' ? C.success : C.danger;
+          ctx.lineWidth = 3;
+          ctx.beginPath();
+          pts.forEach((v, i) => {
+            const x = 32 + (i / (pts.length - 1)) * (w - 64);
+            const y = (h - 28) - v * (h - 68);
+            i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+          });
+          ctx.stroke();
+
+          pts.forEach((v, i) => {
+            const x = 32 + (i / (pts.length - 1)) * (w - 64);
+            const y = (h - 28) - v * (h - 68);
+            const isKey = (t56Mode === 'goodend' && (i === 3 || i === 5)) || (t56Mode === 'badend' && i === 5);
+            ctx.fillStyle = isKey ? C.warn : (t56Mode === 'goodend' ? C.success : C.danger);
+            ctx.beginPath(); ctx.arc(x, y, isKey ? 7 : 4, 0, Math.PI * 2); ctx.fill();
+          });
+          ctx.fillStyle = t56Mode === 'goodend' ? C.success : C.danger;
+          ctx.font = '700 11.5px ui-monospace, monospace';
+          ctx.fillText(t56Mode === 'goodend' ? '⭐ 记忆评价：超赞！（记住高光 Peak + 完美 End）' : '😡 记忆评价：很差！（全程不错却毁在最后报错崩溃）', 14, 24);
+        }
+
+        // t57 Dogfooding loop speed visualizer
+        if (isT57Vis()) {
+          const { ctx, w, h } = CRAFT.setupHiDPI(t57Canvas);
+          const speed = t57.mode === 'yes' ? 2.6 : 0.45;
+          if (!CRAFT.state.reducedMotion) {
+            const prev = Math.floor(t57.angle / (Math.PI * 2));
+            t57.angle += dt * speed;
+            const cur = Math.floor(t57.angle / (Math.PI * 2));
+            if (cur > prev) t57.fixes++;
+          }
+          ctx.clearRect(0, 0, w, h);
+          const cx = w * 0.5, cy = h * 0.55, rx = Math.min(130, w * 0.32), ry = 54;
+          ctx.strokeStyle = t57.mode === 'yes' ? C.success : C.danger;
+          ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+
+          const nodes = t57.mode === 'yes'
+            ? [['10:00 自用踩坑', -rx, 0], ['11:30 提 PR 修完', rx, 0]]
+            : [['发版上线', -rx, 0], ['2周后客户吐槽', 0, -ry], ['排期下月修', rx, 0]];
+          nodes.forEach(([lbl, dx, dy]) => {
+            ctx.fillStyle = C.card; ctx.strokeStyle = C.borderStrong; ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.roundRect(cx + dx - 48, cy + dy - 13, 96, 26, 8); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = C.text; ctx.font = '600 10.5px ui-monospace, monospace'; ctx.textAlign = 'center';
+            ctx.fillText(lbl, cx + dx, cy + dy + 4); ctx.textAlign = 'left';
+          });
+
+          const bx = cx + Math.cos(t57.angle) * rx, by = cy + Math.sin(t57.angle) * ry;
+          ctx.fillStyle = t57.mode === 'yes' ? C.success : C.danger;
+          ctx.beginPath(); ctx.arc(bx, by, 7, 0, Math.PI * 2); ctx.fill();
+
+          ctx.fillStyle = t57.mode === 'yes' ? C.success : C.danger;
+          ctx.font = '700 11.5px ui-monospace, monospace';
+          ctx.fillText(
+            t57.mode === 'yes'
+              ? `⚡ Dogfooding 闭环 (~2 小时) · 已修复小痛点: ${t57.fixes}`
+              : `🐌 靠工单闭环 (~30 天) · 已修复小痛点: ${t57.fixes}`,
+            14, 22
+          );
+        }
+
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>

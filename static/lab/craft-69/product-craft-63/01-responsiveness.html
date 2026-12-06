@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>01 · 响应速度与感知快感 — 63 个产品打磨词</title>
+  <link rel="stylesheet" href="./assets/common.css" />
+  <style>
+    .like-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px;
+      border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg-card);
+      color: var(--text); font-weight: 700; font-size: 13px; cursor: pointer;
+    }
+    .like-btn.liked { background: rgba(244,63,94,.16); border-color: var(--danger); color: var(--danger); }
+    .wire { position: relative; height: 18px; display: flex; align-items: center; flex: 1; }
+    .wire::before { content: ""; width: 100%; height: 2px; background: var(--border-strong); }
+    .pkt { position: absolute; width: 10px; height: 10px; border-radius: 50%; left: 0; opacity: 0; }
+    .prefetch-link {
+      padding: 12px 14px; border-radius: 10px; border: 1px solid var(--border-strong);
+      background: var(--bg-elev); cursor: pointer; transition: border-color .15s ease;
+    }
+    .prefetch-link:hover { border-color: var(--accent); }
+    @keyframes popIn { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+    .result-card { animation: popIn .32s cubic-bezier(.16,1,.3,1); }
+    .reduced-motion .result-card { animation: none; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="chapter-hero">
+      <div class="eyebrow">CHAPTER 01 / 08 · RESPONSIVENESS &amp; PERCEIVED SPEED</div>
+      <h1>响应速度与感知快感</h1>
+      <p>物理网络有光速极限，但人类的“快感”取决于心理学与反馈编排。本章 8 个词帮你把同一个 500ms 的接口做出截然不同的流畅度。</p>
+      <div class="term-chips">
+        <a class="term-chip" href="#t1">perceived latency</a>
+        <a class="term-chip" href="#t2">response time limits</a>
+        <a class="term-chip" href="#t3">Doherty threshold</a>
+        <a class="term-chip" href="#t4">optimistic UI</a>
+        <a class="term-chip" href="#t5">skeleton screen</a>
+        <a class="term-chip" href="#t6">stale-while-revalidate</a>
+        <a class="term-chip" href="#t7">prefetch on intent</a>
+        <a class="term-chip" href="#t8">animate the result, not the wait</a>
+      </div>
+    </section>
+
+    <!-- t1: perceived latency -->
+    <article id="t1" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 同为 1600ms 真实耗时 · 体感竞速</span>
+            <span id="t1-timer" style="font-family:var(--mono);font-size:11.5px;color:var(--accent);font-weight:700;">0 / 1600 ms</span>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage">
+              <div class="split-2">
+                <div class="pane">
+                  <div class="pane-title"><span>❌ 死等白屏</span><span id="t1-l-st">就绪</span></div>
+                  <div id="t1-left" style="flex:1;display:grid;place-items:center;font-size:12px;color:var(--text-dim);">点下方开始</div>
+                </div>
+                <div class="pane">
+                  <div class="pane-title"><span>✅ 流式递进呈现</span><span id="t1-r-st">就绪</span></div>
+                  <div id="t1-right" style="flex:1;display:flex;flex-direction:column;gap:7px;justify-content:center;font-size:12px;color:var(--text-dim);">点下方开始</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="btn btn-primary" id="t1-run">重跑 1.6s 对比</button>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">01 / 63 · RESPONSIVENESS</div>
+            <div class="concept-title-row"><h3>perceived latency</h3><span class="concept-zh">感知延迟</span></div>
+            <p class="intuition">用户感受到的“慢”往往不是因为绝对毫秒数，而是<strong>盯着空白死等、没有即时回响的焦虑感</strong>。</p>
+            <ul class="points">
+              <li><strong>核心杠杆</strong>：按下瞬间反馈（&lt;16ms）、骨架屏、流式渲染、预取、乐观更新，能把同样 1.6s 的等待压缩成“秒开体感”。</li>
+              <li><strong>心理学原理</strong>：有进度/有内容可扫视的等待，主观体感通常只有空白等待的一半。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">接口耗时暂时压不下去，请通过首帧骨架屏、流式输出和即时按压反馈来降低 perceived latency。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t2: response time limits -->
+    <article id="t2" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 亲手点击感受 Nielsen 三阈值</span>
+            <div class="seg" id="t2-seg">
+              <button class="active" data-val="80">80ms</button>
+              <button data-val="650">650ms</button>
+              <button data-val="2600">2.6s</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage">
+              <div style="display:flex;gap:10px;align-items:center;">
+                <button class="btn btn-primary" id="t2-click">点我测试响应体感</button>
+                <span id="t2-out" style="font-family:var(--mono);font-size:12px;color:var(--text-muted);">等待点击…</span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:11.5px;">
+                <div class="pane" id="t2-z1"><strong>≤ 0.1s</strong><span style="color:var(--text-dim);">感觉是“直接操纵”，无需任何加载提示</span></div>
+                <div class="pane" id="t2-z2"><strong>≤ 1.0s</strong><span style="color:var(--text-dim);">察觉停顿但思维不中断，给轻微状态提示</span></div>
+                <div class="pane" id="t2-z3"><strong>&gt; 10s</strong><span style="color:var(--text-dim);">注意力流失！必须给精确进度条与取消按钮</span></div>
+              </div>
+              <div class="meter-bar"><div class="meter-fill" id="t2-bar" style="width:0%;background:var(--accent);"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">02 / 63 · RESPONSIVENESS</div>
+            <div class="concept-title-row"><h3>response time limits</h3><span class="concept-zh">响应时间三阈值</span></div>
+            <p class="intuition">Jakob Nielsen 提出的三大人类感知红线：<strong>0.1 秒（瞬时）、1 秒（保流）、10 秒（失焦）</strong>，决定了你该用什么反馈组件。</p>
+            <ul class="points">
+              <li><strong>反模式</strong>：给一个 60ms 就能完成的请求挂全屏转圈，反而制造闪屏焦虑（延迟出现 spinner 至少推迟 200–300ms）。</li>
+              <li><strong>长任务法则</strong>：超过 2–3s 给出确定进度条或预计剩余时间，超过 10s 允许后台执行与通知。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">按 response time limits 设计加载反馈：100ms 内静默完成，超过 300ms 才淡入骨架/微状态，超过 3s 提供可取消的进度指示。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t3: Doherty threshold -->
+    <article id="t3" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 400ms 魔力线 · 连续切换筛选标签体验心流</span>
+            <div class="seg" id="t3-seg">
+              <button class="active" data-val="110">110ms (≤400ms 心流)</button>
+              <button data-val="680">680ms (&gt;400ms 割裂)</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage">
+              <div class="controls" id="t3-tabs">
+                <button class="btn btn-primary" data-cat="全部">全部</button>
+                <button class="btn" data-cat="待处理">待处理</button>
+                <button class="btn" data-cat="进行中">进行中</button>
+                <button class="btn" data-cat="已完成">已完成</button>
+              </div>
+              <div class="pane" style="min-height:84px;justify-content:center;" id="t3-list">
+                <strong style="font-size:13px;">当前视图：全部（24 条记录）</strong>
+                <span style="font-size:11.5px;color:var(--text-dim);">快速连点上方标签，体会 110ms 与 680ms 的节奏落差</span>
+              </div>
+              <div>
+                <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;margin-bottom:4px;">
+                  <span>操作心流指数 (Flow State)</span>
+                  <span id="t3-flow-lbl" style="color:var(--success);">96% · 人机合一</span>
+                </div>
+                <div class="meter-bar"><div class="meter-fill" id="t3-bar" style="width:96%;background:var(--success);"></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">03 / 63 · RESPONSIVENESS</div>
+            <div class="concept-title-row"><h3>Doherty threshold</h3><span class="concept-zh">多尔蒂阈值 (400ms)</span></div>
+            <p class="intuition">1982 年 IBM 研究发现：当系统响应低于 <strong>400ms</strong> 时，用户与电脑的交互节奏形成正向共振，生产率会非线性跃升。</p>
+            <ul class="points">
+              <li><strong>产品启示</strong>：像 Linear、Superhuman、Raycast 之所以让人“上瘾”，核心就是把 95% 的核心交互硬压在 400ms（甚至 50ms）以内。</li>
+              <li><strong>工程抓手</strong>：本地索引搜索、内存缓存、乐观更新、键盘直达。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">把这个列表筛选和切换交互的端到端响应压进 Doherty threshold（&lt;400ms），必要时用本地内存过滤 + 后台增量同步。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t4: optimistic UI -->
+    <article id="t4" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 0ms 立即生效 + 失败自动回滚</span>
+            <label style="font-size:11.5px;color:var(--text-muted);display:flex;align-items:center;gap:5px;cursor:pointer;">
+              <input type="checkbox" id="t4-fail" /> 模拟 500 失败
+            </label>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage">
+              <div class="pane" style="flex-direction:row;align-items:center;gap:10px;">
+                <button class="like-btn" id="t4-pess">♡ 18</button>
+                <div class="wire"><div class="pkt" id="t4-pkt-p"></div></div>
+                <span style="font-family:var(--mono);font-size:11px;color:var(--text-dim);">悲观 UI</span>
+              </div>
+              <div class="pane" style="flex-direction:row;align-items:center;gap:10px;">
+                <button class="like-btn" id="t4-opt">♡ 18</button>
+                <div class="wire"><div class="pkt" id="t4-pkt-o"></div></div>
+                <span style="font-family:var(--mono);font-size:11px;color:var(--accent);">乐观 UI</span>
+              </div>
+              <div class="hud-line" id="t4-log">点击两个点赞按钮（或勾选“模拟 500 失败”测试回滚）。</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">04 / 63 · RESPONSIVENESS</div>
+            <div class="concept-title-row"><h3>optimistic UI</h3><span class="concept-zh">乐观 UI</span></div>
+            <p class="intuition">赌 99% 的写操作都会成功：<strong>先立刻更新界面，再静默发请求；1% 失败时精准回滚并告知原因</strong>。</p>
+            <ul class="points">
+              <li><strong>工程三关</strong>：临时 ID 对账、快速连点乱序竞态（版本号/队列）、失败回滚不覆盖后续成功改动。</li>
+              <li><strong>禁区</strong>：扣款、不可逆删除、高失败率操作不可假装成功。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">点赞/收藏/勾选改用 optimistic UI，并处理快速连点竞态与失败后的无损回滚。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t5: skeleton screen -->
+    <article id="t5" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 三种加载态同框对比</span>
+            <div class="seg" id="t5-seg">
+              <button data-val="blank">白屏</button>
+              <button data-val="spinner">通用转圈</button>
+              <button class="active" data-val="skel">结构匹配骨架屏</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage">
+              <div class="pane" id="t5-stage" style="min-height:132px;justify-content:center;"></div>
+              <div class="controls">
+                <button class="btn btn-primary" id="t5-load">模拟 1.1s 加载完成</button>
+                <span id="t5-msg" style="font-family:var(--mono);font-size:11.5px;color:var(--text-muted);">切换上方模式观察落地时的跳动感</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">05 / 63 · RESPONSIVENESS</div>
+            <div class="concept-title-row"><h3>skeleton screen</h3><span class="concept-zh">骨架屏</span></div>
+            <p class="intuition">提前画出与真实内容<strong>几何尺寸一致的灰色占位轮廓</strong>，既降低等待焦虑，又消灭内容到达瞬间的布局跳动（CLS）。</p>
+            <ul class="points">
+              <li><strong>关键细节</strong>：骨架尺寸必须尽量匹配真实内容高度；闪动速度要舒缓（慢波浪给人“快”的错觉，狂闪反而显焦虑）。</li>
+              <li><strong>反模式</strong>：内容本身只需 80ms 就到，强行闪一下骨架屏反而变成“视觉频闪”。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">把加载转圈替换为尺寸与真实卡片 1:1 匹配的 skeleton screen，避免数据到达时出现布局跳动。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t6: stale-while-revalidate -->
+    <article id="t6" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 缓存秒开 + 后台静默拉新</span>
+            <div class="seg" id="t6-seg">
+              <button class="active" data-val="swr">SWR 开启</button>
+              <button data-val="nocache">无缓存 (Network-first)</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage">
+              <div class="pane" style="min-height:120px;justify-content:space-between;">
+                <div class="pane-title">
+                  <span>📊 今日看板数据</span>
+                  <span id="t6-badge" style="color:var(--success);">● 已就绪</span>
+                </div>
+                <div id="t6-val" style="font-size:24px;font-weight:800;font-family:var(--mono);">活跃用户: 1,240</div>
+                <div id="t6-sub" style="font-size:11.5px;color:var(--text-dim);">点下方「重新进入页面」观察 0ms 出旧值 + 后台刷新</div>
+              </div>
+              <div class="controls">
+                <button class="btn btn-primary" id="t6-open">重新进入页面</button>
+                <span id="t6-log" style="font-family:var(--mono);font-size:11px;color:var(--text-muted);"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">06 / 63 · RESPONSIVENESS</div>
+            <div class="concept-title-row"><h3>stale-while-revalidate</h3><span class="concept-zh">过期先用・后台刷新 (SWR)</span></div>
+            <p class="intuition">打开页面瞬间<strong>0ms 立刻渲染上次的缓存数据</strong>，同时在后台悄悄发请求拉最新值，拉回来后再无声更新。</p>
+            <ul class="points">
+              <li><strong>出处</strong>：最初是 HTTP `Cache-Control` 策略（RFC 5861），如今被 TanStack Query / Vercel SWR 变成前端数据层标配。</li>
+              <li><strong>注意边界</strong>：适合看板、信息流、列表；<strong>不适合</strong>展示强时效余额或抢票库存（避免误导用户以为还有票）。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">这个高频切回的列表页请采用 stale-while-revalidate 策略：0ms 渲染本地缓存，后台静默拉新并平滑合并差异。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t7: prefetch on intent -->
+    <article id="t7" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 悬停卡片即刻预加载，点击 0ms 秒开</span>
+            <div class="seg" id="t7-seg">
+              <button class="active" data-val="on">意图预取 ON</button>
+              <button data-val="off">OFF (点击才请求)</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage">
+              <div class="prefetch-link" id="t7-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <strong>📄 深度文章：为什么 Linear 如此流畅</strong>
+                  <span id="t7-tag" style="font-family:var(--mono);font-size:11px;color:var(--text-dim);">把鼠标移上来</span>
+                </div>
+                <div class="meter-bar"><div class="meter-fill" id="t7-bar" style="width:0%;background:var(--accent);"></div></div>
+              </div>
+              <div class="hud-line" id="t7-out">先悬停上方卡片 0.4 秒再点击，对比关闭预取后的等待时间！</div>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="btn" id="t7-reset">清空预取缓存重测</button>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">07 / 63 · RESPONSIVENESS</div>
+            <div class="concept-title-row"><h3>prefetch on intent</h3><span class="concept-zh">意图预取</span></div>
+            <p class="intuition">人类从“鼠标移到按钮上”到“手指真正按下抬起”之间有 <strong>150–400ms 的黄金空档</strong>——趁这瞬间提前发请求，点击时数据早已就位。</p>
+            <ul class="points">
+              <li><strong>常见意图信号</strong>：桌面端 <code>mouseenter</code> / <code>pointerdown</code>、移动端进入视口（IntersectionObserver）、搜索框停顿预测。</li>
+              <li><strong>节制原则</strong>：只预取幂等、轻量的 GET 数据，弱网（`saveData`）下自动关闭以免浪费流量。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">给详情入口加上 prefetch on intent（hover 延迟 80ms 或 pointerdown 时预取数据与分包），让用户点击时接近 0ms 打开。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t8: animate the result, not the wait -->
+    <article id="t8" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 把动效预算花在“结果登场”，而非“花哨转圈”</span>
+            <div class="seg" id="t8-seg">
+              <button data-val="wait">❌ 炫酷等待 + 生硬闪现</button>
+              <button class="active" data-val="result">✅ 克制等待 + 丝滑呈现结果</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage">
+              <div class="pane" id="t8-box" style="min-height:134px;justify-content:center;align-items:center;"></div>
+              <div class="controls">
+                <button class="btn btn-primary" id="t8-run">生成报告 (0.9s)</button>
+                <span id="t8-note" style="font-family:var(--mono);font-size:11px;color:var(--text-muted);">体会哪种方式更像“快产品”</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">08 / 63 · RESPONSIVENESS</div>
+            <div class="concept-title-row"><h3>animate the result, not the wait</h3><span class="concept-zh">动画化结果，而非等待</span></div>
+            <p class="intuition">过度花哨的加载动画会把用户注意力死死钉在“我在等”这件事上；<strong>把动画留给结果优雅入场的那 250ms</strong>，用户记住的是轻盈和愉悦。</p>
+            <ul class="points">
+              <li><strong>反模式</strong>：写一个炫技的 3D 旋转 Logo 转圈动画，等完后内容“啪”地一下生硬蹦出来。</li>
+              <li><strong>正向做法</strong>：等待期极度克制（微弱呼吸/静态骨架），结果到来时用轻柔的位移 + 淡入交错登场（staggered reveal）。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">遵循 animate the result, not the wait：删掉夸张的加载动效，改成克制的加载态 + 结果卡片到达后的轻盈交错入场动画。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script src="./assets/common.js"></script>
+  <script>
+    (() => {
+      CRAFT.initShell('01');
+
+      // t1 perceived latency
+      let t1Raf = null;
+      function runT1() {
+        cancelAnimationFrame(t1Raf);
+        const start = performance.now(), total = 1600;
+        let step = 0;
+        const l = document.getElementById('t1-left'), r = document.getElementById('t1-right');
+        const ls = document.getElementById('t1-l-st'), rs = document.getElementById('t1-r-st');
+        const timer = document.getElementById('t1-timer');
+        ls.textContent = '等待中…'; rs.textContent = '0ms 骨架屏';
+        l.innerHTML = `<div class="spinner"></div>`;
+        r.innerHTML = `<div class="skel" style="height:15px;width:60%"></div><div class="skel" style="height:36px;width:100%"></div><div class="skel" style="height:12px;width:75%"></div>`;
+        function tick(now) {
+          const ms = Math.min(total, Math.round(now - start));
+          timer.textContent = `${ms} / ${total} ms`;
+          if (ms >= 420 && step < 1) {
+            step = 1; rs.textContent = '标题已流式到达';
+            r.innerHTML = `<strong style="font-size:13px;">📈 Q4 增长总览</strong><div class="skel" style="height:36px;width:100%"></div><div style="font-size:11px;color:var(--text-dim);">流式同步明细…</div>`;
+          }
+          if (ms >= 980 && step < 2) {
+            step = 2; rs.textContent = '核心指标可读';
+            r.innerHTML = `<strong style="font-size:13px;">📈 Q4 增长总览</strong><div style="font-family:var(--mono);font-size:16px;font-weight:800;color:var(--success);">+38.4% MRR</div><div class="skel" style="height:12px;width:65%"></div>`;
+          }
+          if (ms >= total) {
+            ls.textContent = '完成'; rs.textContent = '完成';
+            const fin = `<strong style="font-size:13px;">📈 Q4 增长总览</strong><div style="font-family:var(--mono);font-size:16px;font-weight:800;color:var(--success);">+38.4% MRR</div><div style="font-size:11px;color:var(--text-muted);">1600ms 全部同步完成</div>`;
+            l.style.display = 'flex'; l.style.flexDirection = 'column'; l.style.gap = '7px'; l.style.justifyContent = 'center';
+            l.innerHTML = fin; r.innerHTML = fin; return;
+          }
+          t1Raf = requestAnimationFrame(tick);
+        }
+        t1Raf = requestAnimationFrame(tick);
+      }
+      document.getElementById('t1-run').addEventListener('click', runT1);
+      CRAFT.observeVisibility(document.getElementById('t1'), { onEnter: runT1 });
+
+      // t2 response time limits
+      let t2Ms = 80, t2Timer = null;
+      CRAFT.bindSeg('t2-seg', v => { t2Ms = Number(v); });
+      document.getElementById('t2-click').addEventListener('click', () => {
+        clearTimeout(t2Timer);
+        const out = document.getElementById('t2-out');
+        const bar = document.getElementById('t2-bar');
+        ['t2-z1','t2-z2','t2-z3'].forEach(id => document.getElementById(id).style.borderColor = '');
+        out.textContent = `等待 ${t2Ms}ms…`;
+        bar.style.transition = 'none'; bar.style.width = '0%';
+        requestAnimationFrame(() => {
+          bar.style.transition = `width ${t2Ms}ms linear`;
+          bar.style.width = '100%';
+          bar.style.background = t2Ms <= 100 ? 'var(--success)' : (t2Ms <= 1000 ? 'var(--warn)' : 'var(--danger)');
+        });
+        t2Timer = setTimeout(() => {
+          const z = t2Ms <= 100 ? ['t2-z1', '✅ 瞬时操纵感（≤0.1s）'] : (t2Ms <= 1000 ? ['t2-z2', '⚡ 略有停顿但思维连贯（≤1s）'] : ['t2-z3', '⏳ 明显等待！必须给进度条（>1s）']);
+          document.getElementById(z[0]).style.borderColor = t2Ms <= 100 ? 'var(--success)' : (t2Ms <= 1000 ? 'var(--warn)' : 'var(--danger)');
+          out.textContent = `${t2Ms}ms 到达 · ${z[1]}`;
+        }, t2Ms);
+      });
+
+      // t3 Doherty threshold
+      let t3Delay = 110, t3Timer = null;
+      CRAFT.bindSeg('t3-seg', v => {
+        t3Delay = Number(v);
+        const fast = t3Delay <= 400;
+        document.getElementById('t3-bar').style.width = fast ? '96%' : '34%';
+        document.getElementById('t3-bar').style.background = fast ? 'var(--success)' : 'var(--danger)';
+        document.getElementById('t3-flow-lbl').textContent = fast ? '96% · 低于 400ms，人机合一' : '34% · 超过 400ms，节奏被打断';
+        document.getElementById('t3-flow-lbl').style.color = fast ? 'var(--success)' : 'var(--danger)';
+      });
+      document.getElementById('t3-tabs').querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.getElementById('t3-tabs').querySelectorAll('button').forEach(b => b.classList.remove('btn-primary'));
+          btn.classList.add('btn-primary');
+          const list = document.getElementById('t3-list');
+          clearTimeout(t3Timer);
+          list.innerHTML = `<div style="display:flex;align-items:center;gap:8px;font-size:12px;color:var(--text-dim);"><div class="spinner" style="width:15px;height:15px;"></div>加载「${btn.dataset.cat}」(${t3Delay}ms)…</div>`;
+          t3Timer = setTimeout(() => {
+            const counts = { '全部': 24, '待处理': 7, '进行中': 5, '已完成': 12 };
+            list.innerHTML = `<strong style="font-size:13px;">当前视图：${btn.dataset.cat}（${counts[btn.dataset.cat]} 条记录）</strong><span style="font-size:11.5px;color:${t3Delay <= 400 ? 'var(--success)' : 'var(--danger)'};">耗时 ${t3Delay}ms · ${t3Delay <= 400 ? '保持心流 ✓' : '明显打断操作节奏 ✗'}</span>`;
+          }, t3Delay);
+        });
+      });
+
+      // t4 optimistic UI
+      const t4 = { pL: false, pC: 18, oL: false, oC: 18, pb: false, ob: false };
+      function fly(el, fwd, color, ms) {
+        return new Promise(res => {
+          const s = performance.now();
+          el.style.background = color; el.style.opacity = '1';
+          function f(n) {
+            const p = Math.min(1, (n - s) / ms);
+            el.style.left = `${(fwd ? p : 1 - p) * 90}%`;
+            p < 1 ? requestAnimationFrame(f) : (el.style.opacity = '0', res());
+          }
+          requestAnimationFrame(f);
+        });
+      }
+      document.getElementById('t4-pess').addEventListener('click', async e => {
+        if (t4.pb) return; t4.pb = true;
+        const fail = document.getElementById('t4-fail').checked;
+        e.target.style.opacity = '.5';
+        await fly(document.getElementById('t4-pkt-p'), true, '#38bdf8', 400);
+        await fly(document.getElementById('t4-pkt-p'), false, fail ? '#f43f5e' : '#22c55e', 400);
+        if (!fail) { t4.pL = !t4.pL; t4.pC += t4.pL ? 1 : -1; e.target.classList.toggle('liked', t4.pL); e.target.textContent = `${t4.pL ? '♥' : '♡'} ${t4.pC}`; }
+        document.getElementById('t4-log').textContent = fail ? '悲观 UI: 500 失败，800ms 后原样不动。' : '悲观 UI: 等了 800ms 才变红。';
+        e.target.style.opacity = '1'; t4.pb = false;
+      });
+      document.getElementById('t4-opt').addEventListener('click', async e => {
+        if (t4.ob) return; t4.ob = true;
+        const fail = document.getElementById('t4-fail').checked;
+        const pl = t4.oL, pc = t4.oC;
+        t4.oL = !pl; t4.oC = pc + (t4.oL ? 1 : -1);
+        e.target.classList.toggle('liked', t4.oL); e.target.textContent = `${t4.oL ? '♥' : '♡'} ${t4.oC}`;
+        document.getElementById('t4-log').textContent = '乐观 UI: 0ms 瞬时变红！后台同步中…';
+        await fly(document.getElementById('t4-pkt-o'), true, '#38bdf8', 400);
+        await fly(document.getElementById('t4-pkt-o'), false, fail ? '#f43f5e' : '#22c55e', 400);
+        if (fail) {
+          t4.oL = pl; t4.oC = pc;
+          e.target.classList.toggle('liked', pl); e.target.textContent = `${pl ? '♥' : '♡'} ${pc}`;
+          document.getElementById('t4-log').textContent = '乐观 UI: 收到 500 → 已自动回滚并提示用户！';
+          CRAFT.showToast('网络失败，点赞已自动回滚');
+        } else {
+          document.getElementById('t4-log').textContent = '乐观 UI: 服务端确认一致，全程 0 延迟感！';
+        }
+        t4.ob = false;
+      });
+
+      // t5 skeleton screen
+      let t5Mode = 'skel', t5Timer = null;
+      function drawT5Loading() {
+        const box = document.getElementById('t5-stage');
+        if (t5Mode === 'blank') box.innerHTML = `<div style="height:90px;"></div>`;
+        else if (t5Mode === 'spinner') box.innerHTML = `<div style="display:grid;place-items:center;height:90px;"><div class="spinner"></div></div>`;
+        else box.innerHTML = `<div style="display:flex;gap:10px;align-items:center;"><div class="skel" style="width:42px;height:42px;border-radius:50%;flex-shrink:0;"></div><div style="flex:1;display:flex;flex-direction:column;gap:7px;"><div class="skel" style="height:14px;width:50%;"></div><div class="skel" style="height:12px;width:90%;"></div></div></div><div class="skel" style="height:30px;width:100%;"></div>`;
+      }
+      function runT5() {
+        clearTimeout(t5Timer);
+        drawT5Loading();
+        document.getElementById('t5-msg').textContent = '加载中 (1.1s)…';
+        t5Timer = setTimeout(() => {
+          document.getElementById('t5-stage').innerHTML = `
+            <div style="display:flex;gap:10px;align-items:center;">
+              <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#38bdf8,#a78bfa);display:grid;place-items:center;font-weight:800;color:#fff;flex-shrink:0;">A</div>
+              <div><strong style="font-size:13.5px;">Alice · Product Designer</strong><div style="font-size:12px;color:var(--text-muted);">刚刚更新了 Design Tokens 规范</div></div>
+            </div>
+            <div style="height:30px;display:flex;align-items:center;font-size:12px;color:var(--success);font-family:var(--mono);">✓ 骨架尺寸 1:1 衔接，零布局跳动</div>`;
+          document.getElementById('t5-msg').textContent = '加载完成！切不同模式重看过渡差异';
+        }, 1100);
+      }
+      CRAFT.bindSeg('t5-seg', v => { t5Mode = v; runT5(); });
+      document.getElementById('t5-load').addEventListener('click', runT5);
+      drawT5Loading();
+      CRAFT.observeVisibility(document.getElementById('t5'), { onEnter: runT5 });
+
+      // t6 SWR
+      let t6Mode = 'swr', t6Users = 1240, t6Timer = null;
+      CRAFT.bindSeg('t6-seg', v => { t6Mode = v; });
+      document.getElementById('t6-open').addEventListener('click', () => {
+        clearTimeout(t6Timer);
+        const val = document.getElementById('t6-val'), badge = document.getElementById('t6-badge'), log = document.getElementById('t6-log');
+        const nextVal = t6Users + Math.floor(12 + Math.random() * 45);
+        if (t6Mode === 'swr') {
+          val.textContent = `活跃用户: ${t6Users.toLocaleString()}`;
+          badge.textContent = '↻ 后台校验更新中…'; badge.style.color = 'var(--warn)';
+          log.textContent = '0ms 立即展示缓存数据，后台静默拉取最新值…';
+          t6Timer = setTimeout(() => {
+            t6Users = nextVal;
+            val.textContent = `活跃用户: ${t6Users.toLocaleString()}`;
+            badge.textContent = '● 已刷新至最新'; badge.style.color = 'var(--success)';
+            log.textContent = '950ms 后无感刷新完成！';
+          }, 950);
+        } else {
+          val.innerHTML = `<span style="color:var(--text-dim);font-size:14px;">加载中…（清空重拉 950ms）</span>`;
+          badge.textContent = '⏳ 阻塞请求中'; badge.style.color = 'var(--danger)';
+          log.textContent = '用户盯着空白等了整整 950ms…';
+          t6Timer = setTimeout(() => {
+            t6Users = nextVal;
+            val.textContent = `活跃用户: ${t6Users.toLocaleString()}`;
+            badge.textContent = '● 加载完成'; badge.style.color = 'var(--success)';
+          }, 950);
+        }
+      });
+
+      // t7 prefetch on intent
+      let t7On = true, t7Pct = 0, t7Int = null;
+      const t7Bar = document.getElementById('t7-bar'), t7Tag = document.getElementById('t7-tag'), t7Out = document.getElementById('t7-out');
+      function resetT7() {
+        clearInterval(t7Int); t7Pct = 0; t7Bar.style.width = '0%';
+        t7Tag.textContent = '把鼠标移上来'; t7Tag.style.color = 'var(--text-dim)';
+        t7Out.textContent = '先悬停卡片 0.4s 再点击，对比关闭预取后的等待时间！';
+      }
+      CRAFT.bindSeg('t7-seg', v => { t7On = v === 'on'; resetT7(); });
+      document.getElementById('t7-reset').addEventListener('click', resetT7);
+      document.getElementById('t7-card').addEventListener('mouseenter', () => {
+        if (!t7On || t7Pct >= 100) return;
+        t7Tag.textContent = '预取中…'; t7Tag.style.color = 'var(--accent)';
+        clearInterval(t7Int);
+        t7Int = setInterval(() => {
+          t7Pct = Math.min(100, t7Pct + 14);
+          t7Bar.style.width = `${t7Pct}%`;
+          if (t7Pct >= 100) { clearInterval(t7Int); t7Tag.textContent = '⚡ 已就绪 (点我 0ms 开)'; t7Tag.style.color = 'var(--success)'; }
+        }, 55);
+      });
+      document.getElementById('t7-card').addEventListener('click', () => {
+        if (t7On && t7Pct >= 100) {
+          t7Out.textContent = '⚡ 0ms 秒开！数据在点击前 0.3s 悬停时就已悄悄拉完！';
+          t7Out.style.color = 'var(--success)';
+        } else {
+          t7Out.textContent = '⏳ 缓存未命中，正在现拉数据 (700ms)…';
+          t7Out.style.color = 'var(--warn)';
+          setTimeout(() => {
+            t7Pct = 100; t7Bar.style.width = '100%';
+            t7Out.textContent = '700ms 后终于打开。（若提前开启意图预取可省掉这段等待）';
+            t7Out.style.color = 'var(--text-muted)';
+          }, 700);
+        }
+      });
+
+      // t8 animate the result, not the wait
+      let t8Mode = 'result', t8Timer = null;
+      function runT8() {
+        clearTimeout(t8Timer);
+        const box = document.getElementById('t8-box');
+        if (t8Mode === 'wait') {
+          box.innerHTML = `<div style="text-align:center;"><div class="spinner" style="width:36px;height:36px;border-width:4px;margin:0 auto 8px;border-top-color:var(--warn);"></div><div style="font-family:var(--mono);font-size:12px;color:var(--warn);">正在拼命疯狂旋转加载中…</div></div>`;
+          t8Timer = setTimeout(() => {
+            box.innerHTML = `<div style="width:100%;"><strong>✅ 周报已生成</strong><div style="font-size:12px;color:var(--text-muted);margin-top:4px;">结果生硬跳出，但用户脑子里只记得刚才那一大坨转圈。</div></div>`;
+          }, 900);
+        } else {
+          box.innerHTML = `<div style="font-family:var(--mono);font-size:12px;color:var(--text-dim);">整理数据中…</div>`;
+          t8Timer = setTimeout(() => {
+            box.innerHTML = `<div class="result-card" style="width:100%;padding:10px;border-radius:9px;background:rgba(56,189,248,0.1);border:1px solid rgba(56,189,248,0.35);"><strong>✨ 周报已优雅送达</strong><div style="font-size:12px;color:var(--text-muted);margin-top:4px;">等待极度克制，结果轻盈入场——体感更高级、更快。</div></div>`;
+          }, 900);
+        }
+      }
+      CRAFT.bindSeg('t8-seg', v => { t8Mode = v; runT8(); });
+      document.getElementById('t8-run').addEventListener('click', runT8);
+      CRAFT.observeVisibility(document.getElementById('t8'), { onEnter: runT8 });
+    })();
+  </script>
+</body>
+</html>

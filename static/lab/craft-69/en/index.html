@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>69 Product &amp; Engineering Concepts: Unified Index</title>
+  <script src="../assets/lang.js" data-lang="en" data-page="index"></script>
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      var p = 'system', m = null;
+      try {
+        var sp = localStorage.getItem('craft-theme-pref');
+        if (sp === 'system' || sp === 'light' || sp === 'dark') p = sp;
+        m = localStorage.getItem('craft-reduced-motion');
+      } catch (e) {}
+      var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', p === 'system' ? (dark ? 'dark' : 'light') : p);
+      var rm = m !== null ? m === '1' : Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      document.documentElement.setAttribute('data-motion', rm ? 'reduced' : 'on');
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a class="brand" href="#top"><span class="brand-dot"></span><span>69 <span class="brand-short-hide">Concepts</span></span></a>
+      </div>
+      <div class="top-actions">
+        <a class="btn btn-primary" id="btn-open-all" href="./demos/index.html"><span class="btn-full-only">Open 69 Demos</span><span class="btn-short-only">69 Demos</span></a>
+        <button class="icon-btn" id="btn-focus-search" type="button" aria-label="Focus filter input">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <span class="btn-lbl">Filter</span>
+          <span class="kbd" id="kbd-hint">⌘K</span>
+        </button>
+        <button class="icon-btn" id="btn-motion" type="button" aria-label="Toggle reduced motion">
+          <svg class="ico ico-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+          <span class="btn-lbl">Motion</span>
+        </button>
+        <button class="icon-btn" id="btn-theme" type="button" aria-label="Switch theme (Auto / Light / Dark)">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18" /><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>
+          <span class="btn-lbl">Auto</span>
+        </button>
+        <div class="lang-wrap">
+          <button class="icon-btn" id="btn-lang" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="lang-menu" aria-label="Language (Auto / English / 中文)">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18Z"/></svg>
+            <span class="btn-lbl lang-lbl">Auto</span>
+          </button>
+          <div class="lang-menu" id="lang-menu" role="menu" aria-label="Choose language">
+            <button class="lang-opt" type="button" role="menuitemradio" data-lang-opt="auto" aria-checked="true"><span>Auto (Browser)</span><span class="lang-check" aria-hidden="true">✓</span></button>
+            <button class="lang-opt" type="button" role="menuitemradio" data-lang-opt="en" aria-checked="false"><span>English</span><span class="lang-check" aria-hidden="true">✓</span></button>
+            <button class="lang-opt" type="button" role="menuitemradio" data-lang-opt="zh" aria-checked="false"><span>中文</span><span class="lang-check" aria-hidden="true">✓</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <div class="eyebrow">UNIFIED INDEX · 69 CONCEPTS · 1-TO-1 DEMOS</div>
+    <h1>69 Product &amp; Engineering Concepts<br /><span>Unified Index &amp; Interactive Demos</span></h1>
+    <p class="lead">
+      69 interactive demos, merged and deduplicated from <strong>@poteto</strong> (12 terms) and <strong>@chenchengpro</strong> (63 terms). Each concept links directly to a live interactive demo.
+    </p>
+
+    <noscript>
+      <div class="empty-card u-mb-4">
+        <p>JavaScript is disabled. You can still open the full single-page guide with all 69 concepts or switch to the Chinese edition.</p>
+        <div class="controls">
+          <a class="btn btn-primary" href="./demos/index.html">Open 69 Demos</a>
+          <a class="btn" href="../index.html">中文版</a>
+        </div>
+      </div>
+    </noscript>
+
+    <section class="posts-grid">
+      <article class="post-card">
+        <div class="post-head">
+          <div class="post-author">
+            <div class="avatar" aria-hidden="true">L</div>
+            <div>
+              <div class="post-title">lauren (@poteto) · 12 terms</div>
+              <div class="post-sub">Dec 2, 2026 · <span class="legend-dot"></span>In both posts</div>
+            </div>
+          </div>
+          <a class="btn btn-sm btn-ico-r" href="https://x.com/poteto/status/2128224903812006072" target="_blank" rel="noopener">Original Post ↗</a>
+        </div>
+        <p class="post-intro">
+          Her core thesis: “learn new words. you can only ask for what you can imagine.” When collaborating with AI agents, naming the exact craft concept lets you ask for concrete behavior across game feel, frontend resilience, information architecture, and concurrency.
+        </p>
+        <div class="post-chips" id="post-poteto"></div>
+      </article>
+
+      <article class="post-card">
+        <div class="post-head">
+          <div class="post-author">
+            <div class="avatar" aria-hidden="true">C</div>
+            <div>
+              <div class="post-title">chencheng (@chenchengpro) · 63 terms</div>
+              <div class="post-sub">Quoting @poteto · 57 product + 6 systems</div>
+            </div>
+          </div>
+          <a class="btn btn-sm btn-ico-r" href="https://x.com/chenchengpro/status/2128692083011789077" target="_blank" rel="noopener">Original Post ↗</a>
+        </div>
+        <p class="post-intro">
+          Expanded the vocabulary across perceived speed, motion, navigation, error tolerance, visual stability, microcopy, product judgment, plus 6 systems concepts that surface directly in the UI.
+        </p>
+        <div class="post-chips" id="post-cc"></div>
+        <div>
+          <button class="btn btn-sm" id="btn-expand-cc" type="button" aria-expanded="false">Show all 63 terms</button>
+        </div>
+      </article>
+    </section>
+
+    <section aria-label="69 Concepts Category Index">
+      <div class="index-bar">
+        <div class="search-wrap">
+          <input class="search-box" id="search-in" type="text" inputmode="search" aria-label="Filter 69 concepts" placeholder="Filter by term or symptom (e.g. coyote, CLS, lag, empty, deadlock)" autocomplete="off" />
+          <button class="search-clear u-hidden" id="search-clear" type="button" aria-label="Clear filter">Clear</button>
+        </div>
+        <div class="filter-pills" id="src-filters" role="group" aria-label="Filter by source">
+          <button class="fpill active" type="button" data-src="all" aria-pressed="true">All (69)</button>
+          <button class="fpill" type="button" data-src="both" aria-pressed="false">Shared (6)</button>
+          <button class="fpill" type="button" data-src="poteto" aria-pressed="false">@poteto only (6)</button>
+          <button class="fpill" type="button" data-src="cc" aria-pressed="false">@chenchengpro (57)</button>
+        </div>
+      </div>
+
+      <div class="cat-grid" id="cat-grid"></div>
+      <div class="empty-card u-hidden" id="empty-state" role="status" aria-live="polite">
+        <p id="empty-msg">No matching concepts found.</p>
+        <div class="controls">
+          <button class="btn btn-primary" id="empty-reset" type="button">Reset filters</button>
+          <button class="btn btn-sm" type="button" data-try="lag">Try “lag”</button>
+          <button class="btn btn-sm" type="button" data-try="coyote">Try “coyote”</button>
+          <button class="btn btn-sm" type="button" data-try="empty">Try “empty”</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <div>
+        <h2>Jump into any concept</h2>
+        <p>All 69 interactive demos live in one local self-contained page with automatic light/dark theme and reduced-motion support.</p>
+      </div>
+      <div class="controls">
+        <a class="btn btn-primary" href="./demos/index.html">Open 69 Demos</a>
+        <a class="btn" href="#top">Back to top</a>
+      </div>
+    </footer>
+  </main>
+
+  <script src="../assets/terms.js"></script>
+  <script>
+    (() => {
+      const { CATEGORIES, TERMS } = window.CRAFT_DATA;
+      window.CRAFT_LANG?.bindMenu(document.getElementById('btn-lang'), document.getElementById('lang-menu'));
+
+      const memStore = {};
+      function storeGet(k) {
+        try { return localStorage.getItem(k); } catch { return memStore[k] ?? null; }
+      }
+      function storeSet(k, v) {
+        memStore[k] = v;
+        try { localStorage.setItem(k, v); } catch {}
+      }
+
+      const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || '');
+      const kbdHint = document.getElementById('kbd-hint');
+      if (kbdHint) kbdHint.textContent = isMac ? '⌘K' : 'Ctrl+K';
+
+      const mqDark = window.matchMedia('(prefers-color-scheme: dark)');
+      const mqReduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const VALID_THEMES = ['system', 'light', 'dark'];
+      const normalizeTheme = v => VALID_THEMES.includes(v) ? v : 'system';
+      let themePref = normalizeTheme(storeGet('craft-theme-pref'));
+      const savedMotion = storeGet('craft-reduced-motion');
+      let reducedMotion = savedMotion !== null ? savedMotion === '1' : mqReduce.matches;
+
+      const icoAuto = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg>';
+      const icoSun = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>';
+      const icoMoon = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>';
+      const icoPlay = '<svg class="ico ico-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="6 4 20 12 6 20 6 4"/></svg>';
+      const icoPause = '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>';
+
+      const btnT = document.getElementById('btn-theme');
+      const btnM = document.getElementById('btn-motion');
+
+      function applyPrefs() {
+        const effTheme = themePref === 'system' ? (mqDark.matches ? 'dark' : 'light') : themePref;
+        document.documentElement.setAttribute('data-theme', effTheme);
+        document.documentElement.setAttribute('data-motion', reducedMotion ? 'reduced' : 'on');
+        document.body.classList.toggle('reduced-motion', reducedMotion);
+
+        const tMap = { system: [icoAuto, 'Auto'], light: [icoSun, 'Light'], dark: [icoMoon, 'Dark'] };
+        btnT.innerHTML = `${tMap[themePref][0]}<span class="btn-lbl">${tMap[themePref][1]}</span>`;
+        btnT.setAttribute('aria-label', `Switch theme (current: ${tMap[themePref][1]})`);
+
+        btnM.innerHTML = `${reducedMotion ? icoPause : icoPlay}<span class="btn-lbl">${reducedMotion ? 'Reduced' : 'Motion'}</span>`;
+        btnM.classList.toggle('active', reducedMotion);
+        btnM.setAttribute('aria-pressed', String(reducedMotion));
+        btnM.setAttribute('aria-label', reducedMotion ? 'Reduced motion enabled, click to restore' : 'Motion enabled, click to reduce');
+      }
+      applyPrefs();
+
+      mqDark.addEventListener?.('change', () => { if (themePref === 'system') applyPrefs(); });
+      mqReduce.addEventListener?.('change', () => {
+        if (storeGet('craft-reduced-motion') === null) { reducedMotion = mqReduce.matches; applyPrefs(); }
+      });
+      window.addEventListener('storage', e => {
+        if (e.key === 'craft-theme-pref') { themePref = normalizeTheme(e.newValue); applyPrefs(); }
+        if (e.key === 'craft-reduced-motion') {
+          reducedMotion = e.newValue !== null ? e.newValue === '1' : mqReduce.matches;
+          applyPrefs();
+        }
+      });
+      btnT.addEventListener('click', () => {
+        themePref = themePref === 'system' ? 'light' : (themePref === 'light' ? 'dark' : 'system');
+        storeSet('craft-theme-pref', themePref);
+        applyPrefs();
+      });
+      btnM.addEventListener('click', () => {
+        reducedMotion = !reducedMotion;
+        storeSet('craft-reduced-motion', reducedMotion ? '1' : '0');
+        applyPrefs();
+      });
+
+      const potetoTerms = TERMS.filter(t => t[4] === 'poteto' || t[4] === 'both');
+      const ccTerms = TERMS.filter(t => t[4] === 'cc' || t[4] === 'both');
+      const chipHtml = ([, anc, en, , src, , enSub], hidden = false) =>
+        `<a class="chip ${src === 'both' ? 'both' : ''} ${hidden ? 'u-hidden cc-extra' : ''}" href="./demos/index.html#${anc}" title="${enSub}">${en}</a>`;
+
+      document.getElementById('post-poteto').innerHTML = potetoTerms.map(t => chipHtml(t, false)).join('');
+      document.getElementById('post-cc').innerHTML = ccTerms.map((t, i) => chipHtml(t, i >= 12)).join('');
+
+      let ccExpanded = false;
+      const btnExpandCC = document.getElementById('btn-expand-cc');
+      btnExpandCC.addEventListener('click', () => {
+        ccExpanded = !ccExpanded;
+        document.querySelectorAll('.cc-extra').forEach(el => el.classList.toggle('u-hidden', !ccExpanded));
+        btnExpandCC.setAttribute('aria-expanded', String(ccExpanded));
+        btnExpandCC.textContent = ccExpanded ? 'Collapse extra tags' : 'Show all 63 terms';
+      });
+
+      let prefetched = false, prefetchTimer = null;
+      function triggerPrefetch() {
+        if (prefetched || navigator.connection?.saveData) return;
+        prefetched = true;
+        const link = document.createElement('link');
+        link.rel = 'prefetch';
+        link.href = './demos/index.html';
+        document.head.appendChild(link);
+      }
+      document.addEventListener('mouseover', e => {
+        if (prefetched) return;
+        const a = e.target.closest?.('a[href*="./demos/index.html"]');
+        if (a && (!e.relatedTarget || !a.contains(e.relatedTarget))) {
+          clearTimeout(prefetchTimer);
+          prefetchTimer = setTimeout(triggerPrefetch, 80);
+        }
+      });
+      document.addEventListener('mouseout', e => {
+        const a = e.target.closest?.('a[href*="./demos/index.html"]');
+        if (a && (!e.relatedTarget || !a.contains(e.relatedTarget))) clearTimeout(prefetchTimer);
+      });
+      document.addEventListener('pointerdown', e => {
+        if (!prefetched && e.target.closest?.('a[href*="./demos/index.html"]')) triggerPrefetch();
+      }, true);
+
+      const norm = s => s.toLowerCase().replace(/[\s\-_'"/().,·]/g, '');
+      const srcLabel = { both: 'Shared', poteto: '@poteto', cc: '@chenchengpro' };
+      const catGrid = document.getElementById('cat-grid');
+      const rowNodes = [];
+      const catBoxes = new Map();
+
+      CATEGORIES.forEach(cat => {
+        const items = TERMS.filter(t => t[0] === cat.id);
+        const sec = document.createElement('section');
+        sec.className = 'cat-box';
+        sec.dataset.cat = cat.id;
+        sec.innerHTML = `
+          <div class="cat-head">
+            <h2><span class="cat-num">${cat.num}</span>${cat.en}</h2>
+            <span class="cat-cnt" data-cnt>${items.length} terms</span>
+          </div>
+          <div class="term-list"></div>
+        `;
+        const list = sec.querySelector('.term-list');
+        items.forEach(([, anc, en, , src, kw, enSub]) => {
+          const a = document.createElement('a');
+          a.className = 'term-row';
+          a.href = `./demos/index.html#${anc}`;
+          a.innerHTML = `<div><span class="term-en">${en}</span><span class="term-zh">${enSub}</span></div><span class="src-tag ${src === 'both' ? 'both' : ''}">${srcLabel[src]} →</span>`;
+          list.appendChild(a);
+          rowNodes.push({
+            el: a, catId: cat.id, src,
+            hayRaw: (en + ' ' + enSub + ' ' + kw).toLowerCase(),
+            hayNorm: norm(en + enSub + kw),
+          });
+        });
+        catGrid.appendChild(sec);
+        catBoxes.set(cat.id, { sec, cntEl: sec.querySelector('[data-cnt]') });
+      });
+
+      const searchIn = document.getElementById('search-in');
+      const searchClear = document.getElementById('search-clear');
+      const emptyState = document.getElementById('empty-state');
+      const emptyMsg = document.getElementById('empty-msg');
+      const srcBtns = [...document.querySelectorAll('#src-filters button')];
+
+      const params = new URLSearchParams(window.location.search);
+      let curSrc = ['all', 'both', 'poteto', 'cc'].includes(params.get('src')) ? params.get('src') : 'all';
+      searchIn.value = params.get('q') || '';
+      let composing = false;
+
+      function syncUrl() {
+        try {
+          const sp = new URLSearchParams();
+          if (searchIn.value.trim()) sp.set('q', searchIn.value.trim());
+          if (curSrc !== 'all') sp.set('src', curSrc);
+          const qs = sp.toString();
+          history.replaceState(null, '', qs ? `?${qs}` : window.location.pathname);
+        } catch {}
+      }
+
+      function applyFilter() {
+        const rawQ = searchIn.value.trim();
+        const q = rawQ.toLowerCase();
+        const qn = norm(rawQ);
+        searchClear.classList.toggle('u-hidden', !rawQ);
+
+        srcBtns.forEach(b => {
+          const on = b.dataset.src === curSrc;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-pressed', String(on));
+        });
+
+        const counts = {};
+        let totalVisible = 0;
+        let allSrcMatches = 0;
+        for (const r of rowNodes) {
+          const matchText = !q || r.hayRaw.includes(q) || (qn && r.hayNorm.includes(qn));
+          if (matchText) allSrcMatches++;
+          const show = matchText && (curSrc === 'all' || r.src === curSrc);
+          r.el.classList.toggle('u-hidden', !show);
+          if (show) { counts[r.catId] = (counts[r.catId] || 0) + 1; totalVisible++; }
+        }
+
+        for (const [cid, { sec, cntEl }] of catBoxes) {
+          const n = counts[cid] || 0;
+          sec.classList.toggle('u-hidden', n === 0);
+          cntEl.textContent = `${n} ${n === 1 ? 'term' : 'terms'}`;
+        }
+
+        emptyState.classList.toggle('u-hidden', totalVisible > 0);
+        if (totalVisible === 0) {
+          emptyMsg.textContent = curSrc !== 'all' && allSrcMatches > 0
+            ? `No match for “${rawQ}” in this source filter, but ${allSrcMatches} match${allSrcMatches > 1 ? 'es' : ''} exist in “All (69)”.`
+            : `No concepts matched “${rawQ}”.`;
+        }
+        syncUrl();
+      }
+
+      searchIn.addEventListener('compositionstart', () => { composing = true; });
+      searchIn.addEventListener('compositionend', () => { composing = false; applyFilter(); });
+      searchIn.addEventListener('input', () => { if (!composing) applyFilter(); });
+      searchIn.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { searchIn.value = ''; applyFilter(); searchIn.blur(); }
+      });
+      searchClear.addEventListener('click', () => { searchIn.value = ''; applyFilter(); searchIn.focus(); });
+
+      srcBtns.forEach(b => b.addEventListener('click', () => {
+        if (curSrc === b.dataset.src) return;
+        curSrc = b.dataset.src;
+        applyFilter();
+      }));
+
+      document.getElementById('empty-reset').addEventListener('click', () => {
+        searchIn.value = ''; curSrc = 'all'; applyFilter(); searchIn.focus();
+      });
+      emptyState.querySelectorAll('[data-try]').forEach(b => b.addEventListener('click', () => {
+        searchIn.value = b.dataset.try; curSrc = 'all'; applyFilter();
+      }));
+
+      document.getElementById('btn-focus-search').addEventListener('click', () => { searchIn.focus(); searchIn.select(); });
+      window.addEventListener('keydown', e => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault(); searchIn.focus(); searchIn.select();
+        } else if (e.key === '/' && document.activeElement !== searchIn && !e.metaKey && !e.ctrlKey && !e.altKey) {
+          e.preventDefault(); searchIn.focus();
+        }
+      });
+
+      applyFilter();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>03 · 信息架构与导航 — 63 个产品打磨词</title>
+  <link rel="stylesheet" href="./assets/common.css" />
+  <style>
+    .hick-grid { display: grid; gap: 5px; }
+    .fitts-arena {
+      position: relative; height: 165px; border-radius: 10px;
+      background: var(--bg-elev); border: 1px solid var(--border); overflow: hidden;
+    }
+    .fitts-target {
+      position: absolute; border: none; border-radius: 8px; background: var(--accent);
+      color: #0b0618; font-weight: 800; cursor: pointer; display: grid; place-items: center;
+    }
+    .mini-input {
+      width: 100%; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--border-strong);
+      background: var(--bg); color: var(--text); font-size: 12.5px; font-family: var(--sans);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="chapter-hero">
+      <div class="eyebrow">CHAPTER 03 / 08 · INFORMATION &amp; NAVIGATION</div>
+      <h1>信息架构与导航</h1>
+      <p>界面不需要写说明书。这 10 个词决定了用户打开你的产品 3 秒内，是“自然知道怎么用”还是“迷路关掉”。</p>
+      <div class="term-chips">
+        <a class="term-chip" href="#t16">progressive disclosure</a>
+        <a class="term-chip" href="#t17">information scent</a>
+        <a class="term-chip" href="#t18">affordance / signifier</a>
+        <a class="term-chip" href="#t19">recognition over recall</a>
+        <a class="term-chip" href="#t20">Hick's law</a>
+        <a class="term-chip" href="#t21">Fitts's law</a>
+        <a class="term-chip" href="#t22">Jakob's law</a>
+        <a class="term-chip" href="#t23">mental model</a>
+        <a class="term-chip" href="#t24">empty state</a>
+        <a class="term-chip" href="#t25">keyboard-first / command palette</a>
+      </div>
+    </section>
+
+    <!-- t16: progressive disclosure -->
+    <article id="t16" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 对比认知负荷：平铺 vs 分层展开</span>
+            <div class="seg" id="t16-seg">
+              <button data-val="flat">全部平铺</button>
+              <button class="active" data-val="layered">渐进式披露</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage">
+              <div>
+                <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;margin-bottom:4px;">
+                  <span>认知负荷</span><span id="t16-lbl" style="color:var(--success);">25% · 聚焦核心</span>
+                </div>
+                <div class="meter-bar"><div class="meter-fill" id="t16-bar" style="width:25%;background:var(--success);"></div></div>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;font-size:11.5px;">
+                <div class="pane">打印机<strong>HP</strong></div>
+                <div class="pane">份数<strong>1 份</strong></div>
+                <div class="pane">色彩<strong>黑白</strong></div>
+              </div>
+              <div id="t16-adv">
+                <button class="btn" id="t16-more" style="margin-bottom:6px;">▸ 更多设置（双面 / 边距 / ICC…）</button>
+                <div id="t16-extra" style="display:none;grid-template-columns:repeat(3,1fr);gap:6px;font-size:11px;">
+                  <div class="pane">纸张: A4</div><div class="pane">双面: 长边</div><div class="pane">缩放: 100%</div>
+                  <div class="pane">边距: 默认</div><div class="pane">DPI: 600</div><div class="pane">ICC: sRGB</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">16 / 63 · INFO &amp; NAV</div>
+            <div class="concept-title-row"><h3>progressive disclosure</h3><span class="concept-zh">渐进式披露</span></div>
+            <p class="intuition">默认只展示 80% 场景必需的 20% 选项，把低频高级参数收纳进按需展开的次级层级。</p>
+            <ul class="points">
+              <li><strong>AI 时代新用处</strong>：Agent Skills 先只暴露一句话简介、命中后再读完整指令，本质也是上下文窗口里的渐进式披露。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">用 progressive disclosure 收纳这个表单：首屏只保留 3 个高频项，其余放进“高级选项”折叠区。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t17: information scent -->
+    <article id="t17" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 任务：重置 SSH 公钥 · 悬停测气味</span>
+            <div class="seg" id="t17-seg">
+              <button data-val="weak">弱气味</button>
+              <button class="active" data-val="strong">强气味</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage">
+              <div class="meter-bar"><div class="meter-fill" id="t17-bar" style="width:15%;background:var(--accent);"></div></div>
+              <div id="t17-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"></div>
+              <div class="hud-line" id="t17-msg">悬停按钮查看点击前的“气味把握度”。</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">17 / 63 · INFO &amp; NAV</div>
+            <div class="concept-title-row"><h3>information scent</h3><span class="concept-zh">信息气味</span></div>
+            <p class="intuition">用户像觅食动物一样靠文案、面包屑、副标题判断“点进去是不是我要的”——<strong>气味一断，用户就流失</strong>。</p>
+            <ul class="points">
+              <li><strong>与渐进式披露共生</strong>：没有强气味的折叠入口等于把功能藏进黑洞。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">优化导航的 information scent：删掉“通用/更多/其他”，改成前置关键词 + 一句副标题说明包含内容。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t18: affordance / signifier -->
+    <article id="t18" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 哪个能点？哪个能拖？一眼看得出吗？</span>
+            <div class="seg" id="t18-seg">
+              <button data-val="none">❌ 缺失意符 (全靠猜)</button>
+              <button class="active" data-val="clear">✅ 清晰意符 (一眼懂)</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage" id="t18-stage"></div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">18 / 63 · INFO &amp; NAV</div>
+            <div class="concept-title-row"><h3>affordance / signifier</h3><span class="concept-zh">可供性与意符</span></div>
+            <p class="intuition"><strong>Affordance（可供性）</strong>是“对象能做什么”（能拖、能点）；<strong>Signifier（意符）</strong>是“告诉你能做什么的视觉线索”（抓手点 <code>⋮⋮</code>、下划线、立体按钮）。</p>
+            <ul class="points">
+              <li><strong>扁平化过头的灾区</strong>：把按钮做成和普通文字一模一样，等于有 Affordance 却丢了 Signifier。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">补齐这个可排序列表的 signifier：加上拖拽抓手图标 ⋮⋮、悬停高亮和 cursor: grab，让用户一眼看出它支持拖拽。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t19: recognition over recall -->
+    <article id="t19" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 对比：死记硬背命令 vs 可视化识别点选</span>
+            <div class="seg" id="t19-seg">
+              <button data-val="recall">❌ 靠回忆手打</button>
+              <button class="active" data-val="recog">✅ 靠识别点选</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage" id="t19-stage"></div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">19 / 63 · INFO &amp; NAV</div>
+            <div class="concept-title-row"><h3>recognition over recall</h3><span class="concept-zh">识别优于回忆</span></div>
+            <p class="intuition">人脑从列表中“认出答案”极其轻松，但凭空“背出语法或代号”非常痛苦——<strong>尽量让选项可见、可筛选、带最近使用记录</strong>。</p>
+            <ul class="points">
+              <li><strong>落地技巧</strong>：搜索框给最近搜索词、代码编辑器给自动补全、设置项给可视化缩略图预览而非手填参数名。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">遵循 recognition over recall：把需要用户手填的格式/代号输入框改成带预览和模糊搜索的下拉选择器。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t20: Hick's law -->
+    <article id="t20" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 实测反应时间：尽快点中「导出 PDF」</span>
+            <div class="seg" id="t20-seg">
+              <button class="active" data-val="4">4 项精选</button>
+              <button data-val="20">20 项杂堆</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage">
+              <div id="t20-grid" class="hick-grid"></div>
+              <div class="hud-line" id="t20-out">点击上方按钮开始实测你的决策耗时！</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">20 / 63 · INFO &amp; NAV</div>
+            <div class="concept-title-row"><h3>Hick's law</h3><span class="concept-zh">希克定律</span></div>
+            <p class="intuition">决策时间随选项数量呈对数增长：<code>RT = a + b · log₂(n + 1)</code>。<strong>选项越多，犹豫越久，转化越低。</strong></p>
+            <ul class="points">
+              <li><strong>破局之道</strong>：归类分组、推荐高亮默认项、拆成多步引导（向导），而非一次性甩 20 个平级按钮。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">按 Hick's law 精简工具栏：只保留 4 个最高频主动作并高亮主推荐项，其余归入二级分组菜单。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t21: Fitts's law -->
+    <article id="t21" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 亲手点靶：对比“远+小” vs “近+大”</span>
+            <div class="seg" id="t21-seg">
+              <button data-val="hard">❌ 远且小 (18px)</button>
+              <button class="active" data-val="easy">✅ 近且大 (52px 贴边)</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage">
+              <div class="fitts-arena" id="t21-arena">
+                <button class="btn" id="t21-start" style="position:absolute;left:12px;top:64px;">1. 先点起点</button>
+                <button class="fitts-target" id="t21-tgt">2. 点目标</button>
+              </div>
+              <div class="hud-line" id="t21-out">先点左侧「起点」，再立刻去点右侧目标，对比实测耗时！</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">21 / 63 · INFO &amp; NAV</div>
+            <div class="concept-title-row"><h3>Fitts's law</h3><span class="concept-zh">菲茨定律</span></div>
+            <p class="intuition">指向目标的时间与<strong>距离成正比、与目标尺寸成反比</strong>——高频核心按钮要又大又近，破坏性按钮则故意做小放远。</p>
+            <ul class="points">
+              <li><strong>屏幕边缘红利</strong>：桌面端屏幕四角和顶部菜单栏拥有“无限深度”（光标撞边停住），因此 macOS 顶部菜单栏极易点中；移动端拇指热区在屏幕下半部。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">按 Fitts's law 调整按钮热区：移动端高频主操作放到底部拇指区并保证 ≥44×44pt 触控面积，删除按钮远离主提交键。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t22: Jakob's law -->
+    <article id="t22" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 对比导航栏：反直觉“创新” vs 通用惯例</span>
+            <div class="seg" id="t22-seg">
+              <button data-val="weird">❌ 强行颠覆惯例</button>
+              <button class="active" data-val="std">✅ 遵守行业惯例</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage" id="t22-stage"></div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">22 / 63 · INFO &amp; NAV</div>
+            <div class="concept-title-row"><h3>Jakob's law</h3><span class="concept-zh">雅各布定律</span></div>
+            <p class="intuition">用户 99% 的时间都花在<strong>别人的网站和 App 上</strong>，所以他们天然期待你的产品和主流产品长得一样顺手。</p>
+            <ul class="points">
+              <li><strong>别在基础控件上“发明轮子”</strong>：Logo 在左上回首页、搜索在顶栏、购物车/头像在右上、<code>⌘K</code> 开搜索——把创新精力留给核心业务价值。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">遵循 Jakob's law：导航栏、快捷键和表单控件全部采用主流 Web/OS 惯例，不要为标新立异增加学习成本。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t23: mental model -->
+    <article id="t23" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 数据库实现模型 vs 用户心智模型</span>
+            <div class="seg" id="t23-seg">
+              <button data-val="impl">❌ 工程师表结构思维</button>
+              <button class="active" data-val="user">✅ 用户心智模型</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage" id="t23-stage"></div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">23 / 63 · INFO &amp; NAV</div>
+            <div class="concept-title-row"><h3>mental model</h3><span class="concept-zh">心智模型</span></div>
+            <p class="intuition">用户脑子里有一套“我认为这个系统怎么运转”的模型。<strong>界面越贴合用户心智模型（而非后端数据库表结构），上手越无痛。</strong></p>
+            <ul class="points">
+              <li><strong>典型脱节</strong>：后端用 `ACL_Policy_Binding` 存权限，直接把表名翻译到前端，普通用户根本听不懂；改成“谁可以查看 / 编辑这篇文档”瞬间秒懂。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">不要直接暴露后端表结构与技术概念，请围绕用户的 mental model 重新组织页面术语和操作路径。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t24: empty state -->
+    <article id="t24" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 首次进入 0 数据时的第一印象</span>
+            <div class="seg" id="t24-seg">
+              <button data-val="dead">❌ 冰冷死胡同</button>
+              <button class="active" data-val="good">✅ 引导型空状态</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage" id="t24-stage"></div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">24 / 63 · INFO &amp; NAV</div>
+            <div class="concept-title-row"><h3>empty state</h3><span class="concept-zh">空状态设计</span></div>
+            <p class="intuition">新用户看到的第一个画面往往是空的！<strong>空状态不是“暂无数据”，而是教用户产品价值并推动第一步行动的黄金广告位。</strong></p>
+            <ul class="points">
+              <li><strong>好空状态三件套</strong>：① 一句话说清这里以后会装什么；② 一个明确的主按钮（创建/导入）；③ 一键载入示例模板降低起步恐惧。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">设计有引导力的 empty state：解释价值、提供主创建 CTA，并附带一个“用示例数据体验”快捷入口。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t25: keyboard-first / command palette -->
+    <article id="t25" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 试试在下方输入框打字并用 ↑ ↓ Enter 执行！</span>
+            <span class="kbd">本站全局按 ⌘K 也能唤起</span>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage">
+              <input class="mini-input" id="t25-in" placeholder="输入命令关键词，例如：导出、深色、邀请、新建…" />
+              <div id="t25-list" style="display:flex;flex-direction:column;gap:4px;"></div>
+              <div class="hud-line" id="t25-out">高手双手不离键盘，3 秒内直达任意深层功能。</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">25 / 63 · INFO &amp; NAV</div>
+            <div class="concept-title-row"><h3>keyboard-first / command palette</h3><span class="concept-zh">键盘优先与命令面板</span></div>
+            <p class="intuition">让高频重度用户<strong>双手不离键盘即可完成一切</strong>；<code>⌘K</code> 命令面板把几百个深藏的功能压平到 0.5 秒模糊搜索。</p>
+            <ul class="points">
+              <li><strong>自我践行（Dogfooding）</strong>：你现在正在看的这个图鉴网站，随时按 <code>⌘K</code> 就能秒跳全部 63 个概念！</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">加上 keyboard-first 支持和全局 ⌘K command palette：所有高频操作都能模糊搜索、↑↓选择、Enter 执行并在菜单旁标注快捷键。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script src="./assets/common.js"></script>
+  <script>
+    (() => {
+      CRAFT.initShell('03');
+
+      // t16 progressive disclosure
+      let t16Exp = false;
+      const t16Extra = document.getElementById('t16-extra'), t16More = document.getElementById('t16-more');
+      const t16Bar = document.getElementById('t16-bar'), t16Lbl = document.getElementById('t16-lbl');
+      CRAFT.bindSeg('t16-seg', v => {
+        if (v === 'flat') {
+          t16More.style.display = 'none'; t16Extra.style.display = 'grid';
+          t16Bar.style.width = '90%'; t16Bar.style.background = 'var(--danger)';
+          t16Lbl.textContent = '90% · 选项过载'; t16Lbl.style.color = 'var(--danger)';
+        } else {
+          t16More.style.display = 'inline-flex'; t16Exp = false; t16Extra.style.display = 'none';
+          t16More.textContent = '▸ 更多设置（双面 / 边距 / ICC…）';
+          t16Bar.style.width = '25%'; t16Bar.style.background = 'var(--success)';
+          t16Lbl.textContent = '25% · 聚焦核心'; t16Lbl.style.color = 'var(--success)';
+        }
+      });
+      t16More.addEventListener('click', () => {
+        t16Exp = !t16Exp; t16Extra.style.display = t16Exp ? 'grid' : 'none';
+        t16More.textContent = t16Exp ? '▾ 收起高级设置' : '▸ 更多设置（双面 / 边距 / ICC…）';
+      });
+
+      // t17 information scent
+      const t17Data = {
+        weak: [['通用设置','了解更多',15], ['工具箱','其他选项',18], ['高级中心','赋能工作流',26], ['杂项','点击进入',10]],
+        strong: [['个人资料','头像与绑定邮箱',18], ['SSH 与 GPG 密钥','添加、轮换或吊销公钥',96], ['账单发票','套餐与支付方式',12], ['通知偏好','邮件与免打扰时段',12]],
+      };
+      function renderT17(m) {
+        const g = document.getElementById('t17-grid');
+        g.innerHTML = '';
+        t17Data[m].forEach(([t, s, sc]) => {
+          const b = document.createElement('button');
+          b.className = 'pane'; b.style.cursor = 'pointer'; b.style.textAlign = 'left';
+          b.innerHTML = `<strong style="font-size:12.5px;">${t}</strong><span style="font-size:11px;color:var(--text-dim);">${s}</span>`;
+          b.addEventListener('mouseenter', () => {
+            const bar = document.getElementById('t17-bar');
+            bar.style.width = sc + '%';
+            bar.style.background = sc > 70 ? 'var(--success)' : 'var(--warn)';
+            document.getElementById('t17-msg').textContent = `悬停「${t}」→ 信息气味确定性：${sc}%`;
+          });
+          g.appendChild(b);
+        });
+      }
+      CRAFT.bindSeg('t17-seg', renderT17); renderT17('strong');
+
+      // t18 affordance / signifier (interactive animated reorder + click test)
+      let t18Order = ['设计系统审查', '修复登录竞态'];
+      function renderT18(m) {
+        const st = document.getElementById('t18-stage');
+        if (m === 'none') {
+          st.innerHTML = `<div class="pane" style="gap:10px;">
+            <div style="cursor:default;padding:4px 2px;" onclick="CRAFT.showToast('原来这一行能点！但完全看不出来')">${t18Order[0]}</div>
+            <div style="cursor:default;padding:4px 2px;" onclick="CRAFT.showToast('这一行也能点，但没有任何视觉提示')">${t18Order[1]}</div>
+            <div style="cursor:default;padding:4px 2px;" onclick="CRAFT.showToast('😱 居然这是保存按钮！没有轮廓谁敢点')">保存更改</div>
+          </div><div class="hud-line">❌ 试着点上面三行：没有抓手、没有按钮轮廓、鼠标不变手型——全靠盲猜！</div>`;
+        } else {
+          st.innerHTML = `<div class="pane" style="gap:8px;">
+            ${t18Order.map((txt, i) => `
+              <div class="t18-row" style="display:flex;align-items:center;justify-content:space-between;padding:7px 10px;border-radius:8px;background:var(--bg-card);border:1px solid var(--border-strong);transition:transform .2s ease;">
+                <span style="display:flex;align-items:center;gap:8px;font-size:12.5px;"><span style="opacity:.6;font-family:var(--mono);cursor:grab;">⋮⋮</span>${txt}</span>
+                <button class="btn" data-swap="${i}" style="padding:2px 7px;font-size:11px;">${i === 0 ? '↓ 下移' : '↑ 上移'}</button>
+              </div>`).join('')}
+            <div><button class="btn btn-primary" onclick="CRAFT.showToast('✅ 已保存新排序')">保存更改</button></div>
+          </div><div class="hud-line">✅ 清晰意符：点「上移/下移」或「保存更改」，视觉线索让每个可交互动作一目了然。</div>`;
+          st.querySelectorAll('[data-swap]').forEach(b => b.addEventListener('click', () => {
+            t18Order.reverse();
+            renderT18('clear');
+          }));
+        }
+      }
+      CRAFT.bindSeg('t18-seg', renderT18); renderT18('clear');
+
+      // t19 recognition over recall
+      function renderT19(m) {
+        const st = document.getElementById('t19-stage');
+        if (m === 'recall') {
+          st.innerHTML = `<div class="pane">
+            <label style="font-size:12px;">请输入目标时区 IANA 标识符：</label>
+            <input class="mini-input" placeholder="例如手打 Asia/Tokyo 或 America/Los_Angeles…" />
+          </div><div class="hud-line">❌ 强迫用户死记精确拼写，输错大小写就报错。</div>`;
+        } else {
+          st.innerHTML = `<div class="pane">
+            <div style="font-size:12px;margin-bottom:4px;">选择时区（直接认出并点选）：</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <button class="btn" onclick="CRAFT.showToast('已选：北京 UTC+8')">🇨🇳 北京 (UTC+8)</button>
+              <button class="btn" onclick="CRAFT.showToast('已选：东京 UTC+9')">🇯🇵 东京 (UTC+9)</button>
+              <button class="btn" onclick="CRAFT.showToast('已选：旧金山 UTC-8')">🇺🇸 旧金山 (UTC-8)</button>
+              <button class="btn" onclick="CRAFT.showToast('已选：伦敦 UTC+0')">🇬🇧 伦敦 (UTC+0)</button>
+            </div>
+          </div><div class="hud-line">✅ 无需记忆精确代号，看一眼国旗与城市直接识别点中。</div>`;
+        }
+      }
+      CRAFT.bindSeg('t19-seg', renderT19); renderT19('recog');
+
+      // t20 Hick's law timed finder
+      let t20Start = performance.now();
+      const decoys = ['新建','保存','另存为','打印','重命名','复制','剪切','粘贴','撤销','重做','放大','缩小','全屏','属性','分享','归档','标签','评论','历史'];
+      function renderT20(nStr) {
+        const n = Number(nStr);
+        const grid = document.getElementById('t20-grid');
+        grid.style.gridTemplateColumns = n === 4 ? 'repeat(2, 1fr)' : 'repeat(5, 1fr)';
+        const items = decoys.slice(0, n - 1).concat(['导出 PDF']);
+        items.sort(() => Math.random() - 0.5);
+        t20Start = performance.now();
+        grid.innerHTML = items.map(it => `<button class="btn" style="justify-content:center;padding:${n===4?'10px':'5px 4px'};font-size:${n===4?'12.5px':'10.5px'};" data-it="${it}">${it}</button>`).join('');
+        grid.querySelectorAll('button').forEach(b => {
+          b.addEventListener('click', () => {
+            if (b.dataset.it === '导出 PDF') {
+              const ms = Math.round(performance.now() - t20Start);
+              document.getElementById('t20-out').textContent = `🎯 命中「导出 PDF」！${n} 个选项耗时：${ms}ms（切另一档对比看看）`;
+              document.getElementById('t20-out').style.color = 'var(--success)';
+            } else {
+              document.getElementById('t20-out').textContent = `点成了「${b.dataset.it}」，继续找「导出 PDF」…`;
+              document.getElementById('t20-out').style.color = 'var(--warn)';
+            }
+          });
+        });
+      }
+      CRAFT.bindSeg('t20-seg', renderT20); renderT20('4');
+
+      // t21 Fitts's law
+      let t21Mode = 'easy', t21Start = 0;
+      const t21Tgt = document.getElementById('t21-tgt');
+      function layoutT21() {
+        if (t21Mode === 'hard') {
+          Object.assign(t21Tgt.style, { right: '14px', top: '14px', width: '20px', height: '20px', fontSize: '9px' });
+          t21Tgt.textContent = '×';
+        } else {
+          Object.assign(t21Tgt.style, { right: '0px', top: '42px', width: '92px', height: '78px', fontSize: '13px' });
+          t21Tgt.textContent = '点我 ✓';
+        }
+      }
+      CRAFT.bindSeg('t21-seg', v => { t21Mode = v; layoutT21(); });
+      layoutT21();
+      document.getElementById('t21-start').addEventListener('click', () => {
+        t21Start = performance.now();
+        document.getElementById('t21-out').textContent = '计时开始！快去点右侧目标…';
+      });
+      t21Tgt.addEventListener('click', () => {
+        if (!t21Start) return;
+        const ms = Math.round(performance.now() - t21Start);
+        t21Start = 0;
+        document.getElementById('t21-out').textContent = `⏱ ${t21Mode==='easy'?'大且近':'小且远'}模式命中耗时：${ms}ms！`;
+      });
+
+      // t22 Jakob's law (timed search-box hunt!)
+      let t22Start = performance.now();
+      function renderT22(m) {
+        const st = document.getElementById('t22-stage');
+        t22Start = performance.now();
+        const hitSearch = () => {
+          const ms = Math.round(performance.now() - t22Start);
+          const hud = document.getElementById('t22-hud');
+          if (hud) {
+            hud.textContent = m === 'weird'
+              ? `⏱ 耗时 ${ms}ms 才找到藏在星星里的搜索！（切回惯例模式对比耗时）`
+              : `⚡ 仅用 ${ms}ms 秒中搜索框！复用用户肌肉记忆，零思考成本。`;
+            hud.style.color = m === 'weird' ? 'var(--warn)' : 'var(--success)';
+          }
+        };
+        if (m === 'weird') {
+          st.innerHTML = `<div style="font-size:11.5px;font-family:var(--mono);color:var(--accent);">🎯 计时小测试：请立刻点中这个网站的「搜索入口」！</div>
+          <div class="pane" style="flex-direction:row;justify-content:space-between;align-items:center;">
+            <button class="btn" style="font-size:11px;padding:4px 8px;" onclick="CRAFT.showToast('这是购物车，不是搜索')">🛒 购物车</button>
+            <button class="btn" id="t22-hit" style="font-size:11px;padding:4px 8px;">★ 探索</button>
+            <button class="btn" style="font-size:11px;padding:4px 8px;" onclick="CRAFT.showToast('这是被放反的 Logo')">我的品牌</button>
+          </div><div class="hud-line" id="t22-hud">❌ 强行颠覆惯例：Logo 放右边、搜索藏在神秘星星里，快找找看！</div>`;
+        } else {
+          st.innerHTML = `<div style="font-size:11.5px;font-family:var(--mono);color:var(--accent);">🎯 计时小测试：请立刻点中这个网站的「搜索入口」！</div>
+          <div class="pane" style="flex-direction:row;justify-content:space-between;align-items:center;gap:8px;">
+            <strong style="font-size:13px;">🔷 Brand</strong>
+            <button class="mini-input" id="t22-hit" style="flex:1;text-align:left;cursor:pointer;color:var(--text-muted);">🔍 搜索商品或命令…</button>
+            <span>🛒 👤</span>
+          </div><div class="hud-line" id="t22-hud">✅ 行业标准顶栏：眼睛 0.2 秒自动锁定中央搜索框。</div>`;
+        }
+        document.getElementById('t22-hit')?.addEventListener('click', hitSearch);
+      }
+      CRAFT.bindSeg('t22-seg', renderT22); renderT22('std');
+
+      // t23 mental model (interactive permission toggle)
+      let t23Pub = false, t23Mode = 'user';
+      function renderT23(m) {
+        t23Mode = m;
+        const st = document.getElementById('t23-stage');
+        if (m === 'impl') {
+          st.innerHTML = `<div class="pane" style="font-family:var(--mono);font-size:11.5px;gap:6px;">
+            <div>Tenant_ACL_Bitmask: <strong style="color:var(--warn);">${t23Pub ? '0x003C (ANON_READ=1)' : '0x0014 (ANON_READ=0)'}</strong></div>
+            <div>Principal_Scope: <strong>${t23Pub ? 'WILDCARD_*' : 'ORG_TENANT_ONLY'}</strong></div>
+            <button class="btn" id="t23-tog" style="align-self:flex-start;">切换 ANON_READ_BIT</button>
+          </div><div class="hud-line">❌ 工程师直接把位掩码与表字段搬上界面，普通用户根本不敢点。</div>`;
+        } else {
+          st.innerHTML = `<div class="pane" style="font-size:12.5px;gap:8px;border-color:${t23Pub ? 'var(--accent)' : 'var(--border)'};transition:border-color .2s ease;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong style="font-size:14px;">${t23Pub ? '🌐 任何持链接的人可查看' : '🔒 仅团队成员可见'}</strong>
+              <button class="btn btn-primary" id="t23-tog" style="font-size:11.5px;">${t23Pub ? '改为仅团队' : '开启外链分享'}</button>
+            </div>
+            <div style="font-size:11.5px;color:var(--text-muted);">${t23Pub ? '外部访客打开链接即可只读浏览，无法修改正文。' : '未登录或非本团队成员打开链接将被拦截。'}</div>
+          </div><div class="hud-line">✅ 贴合用户真实世界心智：锁头/地球图标 + 一句白话说明权限边界。</div>`;
+        }
+        document.getElementById('t23-tog')?.addEventListener('click', () => { t23Pub = !t23Pub; renderT23(t23Mode); });
+      }
+      CRAFT.bindSeg('t23-seg', renderT23); renderT23('user');
+
+      // t24 empty state
+      function renderT24(m) {
+        const st = document.getElementById('t24-stage');
+        if (m === 'dead') {
+          st.innerHTML = `<div class="pane" style="min-height:138px;align-items:center;justify-content:center;color:var(--text-dim);">暂无数据</div>`;
+        } else {
+          st.innerHTML = `<div class="pane" style="min-height:138px;align-items:center;justify-content:center;text-align:center;">
+            <div style="font-size:24px;">🗂️</div>
+            <strong>还没有任何监控面板</strong>
+            <div style="font-size:12px;color:var(--text-muted);">在这里集中追踪延迟、错误率与关键业务指标。</div>
+            <div class="controls" style="margin-top:4px;">
+              <button class="btn btn-primary" onclick="CRAFT.showToast('开始创建第一个面板')">+ 新建面板</button>
+              <button class="btn" onclick="CRAFT.showToast('已一键加载示例模板')">导入示例模板</button>
+            </div>
+          </div>`;
+        }
+      }
+      CRAFT.bindSeg('t24-seg', renderT24); renderT24('good');
+
+      // t25 mini command palette
+      const cmds = [
+        { k: 'export 导出 pdf', label: '导出当前页面为 PDF', key: '⌘E' },
+        { k: 'theme 深色 浅色 dark', label: '切换深浅色主题', key: '⌘⇧D' },
+        { k: 'invite 邀请 成员', label: '邀请团队成员加入工作区', key: 'G I' },
+        { k: 'new 新建 文档', label: '新建空白文档', key: 'C' },
+      ];
+      let t25Sel = 0;
+      const t25In = document.getElementById('t25-in'), t25List = document.getElementById('t25-list');
+      function renderT25() {
+        const q = t25In.value.trim().toLowerCase();
+        const res = cmds.filter(c => !q || c.k.includes(q) || c.label.toLowerCase().includes(q));
+        t25Sel = Math.min(t25Sel, Math.max(0, res.length - 1));
+        t25List.innerHTML = res.map((c, i) => `
+          <div style="display:flex;justify-content:space-between;padding:6px 9px;border-radius:7px;font-size:12px;cursor:pointer;background:${i===t25Sel?'color-mix(in srgb,var(--accent) 18%,var(--bg-elev))':'var(--bg-elev)'};border:1px solid ${i===t25Sel?'var(--accent)':'var(--border)'};" data-i="${i}">
+            <span>${c.label}</span><span class="kbd">${c.key}</span>
+          </div>`).join('') || `<div style="font-size:12px;color:var(--text-dim);padding:8px;">无匹配命令</div>`;
+        t25List.querySelectorAll('[data-i]').forEach(el => {
+          el.addEventListener('click', () => {
+            const c = res[Number(el.dataset.i)];
+            document.getElementById('t25-out').textContent = `⚡ 已通过命令面板执行：「${c.label}」`;
+          });
+        });
+        t25In._res = res;
+      }
+      t25In.addEventListener('input', () => { t25Sel = 0; renderT25(); });
+      t25In.addEventListener('keydown', e => {
+        const res = t25In._res || [];
+        if (e.key === 'ArrowDown') { e.preventDefault(); t25Sel = Math.min(res.length - 1, t25Sel + 1); renderT25(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); t25Sel = Math.max(0, t25Sel - 1); renderT25(); }
+        else if (e.key === 'Enter' && res[t25Sel]) {
+          document.getElementById('t25-out').textContent = `⚡ 回车直达执行：「${res[t25Sel].label}」`;
+        }
+      });
+      renderT25();
+    })();
+  </script>
+</body>
+</html>

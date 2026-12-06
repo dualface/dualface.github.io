@@ -80,6 +80,11 @@ pageRef = "/projects"
 weight = 15
 
 [[languages.en.menus.main]]
+name = "Lab"
+pageRef = "/lab"
+weight = 18
+
+[[languages.en.menus.main]]
 name = "About"
 pageRef = "/about"
 weight = 20
@@ -119,6 +124,11 @@ weight = 10
 name = "项目"
 pageRef = "/projects"
 weight = 15
+
+[[languages.cn.menus.main]]
+name = "Lab"
+pageRef = "/lab"
+weight = 18
 
 [[languages.cn.menus.main]]
 name = "关于"

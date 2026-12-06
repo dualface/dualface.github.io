@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>63 个让产品更好用的词汇 — 8 章交互动画图鉴</title>
+  <link rel="stylesheet" href="./assets/common.css" />
+  <style>
+    .hero-grid {
+      display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 24px;
+      padding: 40px 0 30px; align-items: center;
+    }
+    @media (max-width: 880px) { .hero-grid { grid-template-columns: 1fr; } }
+    .hero-title {
+      margin: 0 0 12px; font-size: clamp(26px, 4vw, 42px); line-height: 1.15; letter-spacing: -0.025em;
+    }
+    .hero-title span {
+      background: linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3), var(--accent-4));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .source-card {
+      background: var(--bg-card); border: 1px solid var(--border-strong); border-radius: 16px;
+      padding: 18px 20px; box-shadow: var(--shadow);
+    }
+    .chapter-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 12px;
+    }
+    @media (max-width: 780px) { .chapter-grid { grid-template-columns: 1fr; } }
+    .ch-card {
+      background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; box-shadow: var(--shadow); display: flex; flex-direction: column;
+      justify-content: space-between; gap: 14px; transition: transform .16s ease, border-color .16s ease;
+    }
+    .ch-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .ch-top { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 11.5px; }
+    .ch-card h2 { margin: 6px 0 6px; font-size: 19px; letter-spacing: -0.015em; }
+    .ch-card p { margin: 0; font-size: 13px; color: var(--text-muted); }
+    .ch-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .ch-chip {
+      font-family: var(--mono); font-size: 11px; padding: 3px 8px; border-radius: 6px;
+      background: var(--bg-stage); border: 1px solid var(--border); color: var(--text-muted);
+    }
+    .ch-chip:hover { color: var(--text); border-color: var(--border-strong); }
+    .cross-banner {
+      margin-top: 28px; padding: 18px 20px; border-radius: 14px;
+      background: color-mix(in srgb, var(--accent-2) 10%, var(--bg-card));
+      border: 1px solid color-mix(in srgb, var(--accent-2) 32%, transparent);
+      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero-grid">
+      <div>
+        <div class="eyebrow">8 CHAPTERS · 63 INTERACTIVE ANIMATED DEMOS · PRESS ⌘K ANYWHERE</div>
+        <h1 class="hero-title">63 个让产品更惊艳的词，<br /><span>按 8 章交互式逐一拆解</span></h1>
+        <p style="color:var(--text-muted);font-size:14.5px;margin:0 0 18px;max-width:60ch;">
+          收录 <strong>@chenchengpro</strong>（引述 <strong>@poteto</strong>「Learn New Words」）整理的 57 个产品打磨词 + 6 个渗入 UI 的系统词。拆成 <strong>8 个独立轻量章节页</strong>，每个词汇都有可点可调的动画实验台和一键复制 Prompt 话术。
+        </p>
+        <div class="controls">
+          <a class="btn btn-primary" href="./01-responsiveness.html">从第 01 章开始学习 →</a>
+          <button class="btn" id="open-search">⌘K 搜索全部 63 个词汇</button>
+          <a class="btn" href="./notes.md">Markdown 笔记</a>
+        </div>
+      </div>
+
+      <aside class="source-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong style="font-size:14px;">@chenchengpro × @poteto</strong>
+          <a href="https://x.com/chenchengpro/status/2128692083011789077" target="_blank" rel="noopener" style="font-family:var(--mono);font-size:11.5px;color:var(--accent-1);">原推 ↗</a>
+        </div>
+        <div style="font-family:var(--mono);font-size:12px;color:var(--text-muted);line-height:1.7;">
+          <div>• 01 响应速度与感知快感 (8 词)</div>
+          <div>• 02 动效与物理手感 (7 词)</div>
+          <div>• 03 信息架构与导航 (10 词)</div>
+          <div>• 04 容错性与用户信任 (8 词)</div>
+          <div>• 05 视觉一致性与稳定性 (8 词)</div>
+          <div>• 06 界面文案与微文案 (5 词)</div>
+          <div>• 07 产品判断与打磨 (11 词)</div>
+          <div>• 08 Bonus: 渗入 UI 的系统词 (6 词)</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="chapter-grid" id="chapter-grid"></section>
+
+    <section class="cross-banner">
+      <div>
+        <strong style="font-size:15px;">🧩 延伸联动：@poteto 原推 12 概念双视角图鉴</strong>
+        <div style="font-size:13px;color:var(--text-muted);margin-top:3px;">
+          想单独深入 <code>coyote time</code>、<code>impact frame</code>、<code>liveness</code>、<code>deadlock freedom</code>、<code>linearizability</code>、<code>vacuously true</code> 的双视角（原域 + UI）动画？
+        </div>
+      </div>
+      <a class="btn btn-primary" href="../poteto-12-concepts/index.html">打开 @poteto 12 概念页 →</a>
+    </section>
+  </main>
+
+  <script src="./assets/common.js"></script>
+  <script>
+    (() => {
+      CRAFT.initShell(null);
+      document.getElementById('open-search').addEventListener('click', () => {
+        document.getElementById('btn-cmdk')?.click();
+      });
+
+      const descs = {
+        '01': '用骨架屏、SWR、意图预取、乐观 UI 与 400ms 多尔蒂阈值把网络延迟“变消失”。',
+        '02': '频次门控、缓出曲线、弹簧可打断、transform-origin 空间连续性与橡皮筋阻尼。',
+        '03': '希克/菲茨/雅各布定律、信息气味、可供性意符、空状态与 ⌘K 键盘优先。',
+        '04': '撤销优于确认、防呆设计、全 6 态覆盖、幂等键、自动保存与本地优先架构。',
+        '05': '消灭 CLS 布局偏移、稳定 key、视觉对齐、同心圆角、等宽数字与信息密度。',
+        '06': '微文案、动词前置、一动一词、布局自解释与 F 型扫读核心前置。',
+        '07': 'JTBD、TTV/Aha、成功之坑、低门槛高上限、Paper Cuts、摩擦日志、卡诺与峰终定律。',
+        '08': '搜索竞态、防抖节流、P99 尾延迟、冷启动、流式背压与最终一致性。',
+      };
+
+      const grid = document.getElementById('chapter-grid');
+      grid.innerHTML = CRAFT.CHAPTERS.map(ch => {
+        const terms = CRAFT.TERMS.filter(t => t[0] === ch.id);
+        return `
+          <article class="ch-card">
+            <div>
+              <div class="ch-top">
+                <span style="color:var(${ch.color});font-weight:700;">CHAPTER ${ch.id}</span>
+                <span style="color:var(--text-dim);">${ch.count} 个交互实验台</span>
+              </div>
+              <a href="./${ch.file}"><h2>${ch.title} →</h2></a>
+              <p>${descs[ch.id]}</p>
+            </div>
+            <div class="ch-chips">
+              ${terms.map(([, anchor, en]) => `<a class="ch-chip" href="./${ch.file}#${anchor}">${en}</a>`).join('')}
+            </div>
+          </article>
+        `;
+      }).join('');
+    })();
+  </script>
+</body>
+</html>

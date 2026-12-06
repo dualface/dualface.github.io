@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>05 · 视觉一致性与稳定性 — 63 个产品打磨词</title>
+  <link rel="stylesheet" href="./assets/common.css" />
+  <style>
+    .cls-ad {
+      overflow: hidden; transition: height 0.18s ease, padding 0.18s ease, opacity 0.18s ease;
+      background: rgba(251, 113, 133, 0.18); border: 1px dashed var(--danger);
+      border-radius: 8px; font-size: 12px; display: flex; align-items: center; justify-content: center;
+      color: var(--danger); font-weight: 700;
+    }
+    .play-circle {
+      width: 96px; height: 96px; border-radius: 50%; background: var(--accent);
+      display: grid; place-items: center; position: relative; margin: 0 auto;
+    }
+    .play-guide {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .play-guide::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px; background: rgba(0,0,0,.45); }
+    .play-guide::after { content: ""; position: absolute; top: 50%; left: 0; right: 0; height: 1px; background: rgba(0,0,0,.45); }
+    .num-display {
+      font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      font-size: 26px; font-weight: 800; letter-spacing: 0.01em;
+    }
+    .prop-nums { font-variant-numeric: proportional-nums; }
+    .tab-nums { font-variant-numeric: tabular-nums; }
+    .mini-input {
+      padding: 4px 8px; border-radius: 6px; border: 1px solid var(--border-strong);
+      background: var(--bg); color: var(--text); font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="chapter-hero">
+      <div class="eyebrow">CHAPTER 05 / 08 · VISUAL CONSISTENCY &amp; STABILITY</div>
+      <h1>视觉一致性与稳定性</h1>
+      <p>高级感藏在像素级的克制与稳定里：不跳动、不抖动、不别扭。这 8 个词帮你一眼抓出界面里那些“说不清哪里怪”的粗糙细节。</p>
+      <div class="term-chips">
+        <a class="term-chip" href="#t34">layout shift (CLS)</a>
+        <a class="term-chip" href="#t35">stable identity</a>
+        <a class="term-chip" href="#t36">visual hierarchy</a>
+        <a class="term-chip" href="#t37">design tokens</a>
+        <a class="term-chip" href="#t38">optical alignment</a>
+        <a class="term-chip" href="#t39">concentric radius</a>
+        <a class="term-chip" href="#t40">tabular numerals</a>
+        <a class="term-chip" href="#t41">information density</a>
+      </div>
+    </section>
+
+    <!-- t34: layout shift (CLS) -->
+    <article id="t34" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 经典噩梦：正要点「取消」，上方突然插进一条横幅！</span>
+            <div class="seg" id="t34-seg">
+              <button class="active" data-val="bad">❌ 未预留高度 (高 CLS)</button>
+              <button data-val="good">✅ 预留占位 (CLS = 0)</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage">
+              <div id="t34-ad" class="cls-ad" style="height:0;opacity:0;border-width:0;">📢 晚加载的推广横幅（把按钮顶下去了！）</div>
+              <div class="pane" style="gap:6px;">
+                <strong style="font-size:13px;">确认操作</strong>
+                <div class="controls">
+                  <button class="btn" onclick="CRAFT.showToast('点中了：取消操作 ✅')">取消操作</button>
+                  <button class="btn btn-danger" onclick="CRAFT.showToast('😱 惨！因为页面跳动误点了立即扣款 ¥999！')">立即扣款 ¥999</button>
+                </div>
+              </div>
+              <div class="controls">
+                <button class="btn btn-primary" id="t34-run">模拟晚加载横幅 (0.5s)</button>
+                <span id="t34-cls" style="font-family:var(--mono);font-size:11.5px;margin-left:auto;color:var(--danger);">CLS: 0.38</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">34 / 63 · VISUAL STABILITY</div>
+            <div class="concept-title-row"><h3>layout shift (CLS)</h3><span class="concept-zh">累积布局偏移</span></div>
+            <p class="intuition">异步图片、字体或横幅加载出来瞬间把页面往下顶，导致用户<strong>正要点“取消”却误点了“扣款”</strong>——极其破坏信任。</p>
+            <ul class="points">
+              <li><strong>根治方法</strong>：图片/视频必写 <code>width</code>/<code>height</code> 或 <code>aspect-ratio</code>，异步模块用固定高度骨架占位，字体配 <code>font-display: optional/swap</code> + metric overrides。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">排查页面里的 layout shift (CLS)：所有异步图片和横幅必须提前预留 aspect-ratio 或固定最小高度，保证内容到达时零跳动。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t35: stable identity -->
+    <article id="t35" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 在「香蕉」框里写点备注，再点「顶部插入新行」</span>
+            <div class="seg" id="t35-seg">
+              <button class="active" data-val="idx">❌ 用数组 index 当 key</button>
+              <button data-val="id">✅ 用稳定 ID 当 key</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage">
+              <div id="t35-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+              <div class="controls">
+                <button class="btn btn-primary" id="t35-prepend">+ 在顶部插入「芒果」</button>
+                <button class="btn" id="t35-reset">重置</button>
+              </div>
+              <div class="hud-line" id="t35-msg">用 index 当 key 时，插入新项会让原本填在“香蕉”里的备注错位串到“芒果”身上！</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">35 / 63 · VISUAL STABILITY</div>
+            <div class="concept-title-row"><h3>stable identity</h3><span class="concept-zh">稳定标识 (Key)</span></div>
+            <p class="intuition">列表重排、插项、筛选时，每一行必须绑定<strong>跨渲染不变的唯一业务 ID</strong>——否则输入框内容串行、勾选错乱、过渡动画全炸。</p>
+            <ul class="points">
+              <li><strong>铁律</strong>：动态列表严禁把数组下标 <code>index</code> 或 <code>Math.random()</code> 当 React/SwiftUI/Vue 的 key/id。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">检查所有动态列表渲染的 stable identity：把数组 index key 替换为稳定的实体 ID，防止插项/排序时局部状态错位。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t36: visual hierarchy -->
+    <article id="t36" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 一模一样的文字，只调字号/对比度/间距</span>
+            <div class="seg" id="t36-seg">
+              <button data-val="flat">❌ 全都一样重 (无层级)</button>
+              <button class="active" data-val="clear">✅ 清晰视觉层级</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage" id="t36-box"></div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">36 / 63 · VISUAL STABILITY</div>
+            <div class="concept-title-row"><h3>visual hierarchy</h3><span class="concept-zh">视觉层级</span></div>
+            <p class="intuition"><strong>当页面里每个元素都在大喊大叫时，等于没人听得见重点。</strong>用大小、字重、颜色对比度和留白引导视线按「1 → 2 → 3」自然扫读。</p>
+            <ul class="points">
+              <li><strong>实战抓手</strong>：一个区域只允许 1 个实心主按钮，次级信息大胆降灰（不要全用纯白/纯黑），善用留白而不是到处画边框线。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">拉大这张卡片的 visual hierarchy：突出核心标题与主数字，弱化辅助时间戳和次级按钮，删掉多余分割线改用间距分组。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t37: design tokens -->
+    <article id="t37" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 改一个语义 Token，全套组件瞬间联动</span>
+            <div class="seg" id="t37-seg">
+              <button class="active" data-val="rose">品牌粉</button>
+              <button data-val="sky">科技蓝</button>
+              <button data-val="mint">翡翠绿</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage">
+              <div class="pane" id="t37-preview" style="gap:10px;">
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                  <button class="btn" id="t37-b1" style="border:none;color:#081018;font-weight:800;">主按钮</button>
+                  <span id="t37-badge" style="font-size:11px;font-family:var(--mono);padding:3px 8px;border-radius:999px;">● ACTIVE</span>
+                  <span id="t37-link" style="font-size:12.5px;font-weight:600;text-decoration:underline;">了解更多 ↗</span>
+                </div>
+                <div id="t37-code" style="font-family:var(--mono);font-size:11px;color:var(--text-muted);"></div>
+              </div>
+              <div class="hud-line">禁止在组件里散落硬编码色值（如 <code>#fb7185</code>），一律引用语义令牌（如 <code>--color-accent</code>）。</div>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">37 / 63 · VISUAL STABILITY</div>
+            <div class="concept-title-row"><h3>design tokens</h3><span class="concept-zh">设计令牌</span></div>
+            <p class="intuition">把颜色、圆角、字号、间距抽象成跨平台共享的<strong>语义变量</strong>（如 <code>surface.elevated</code>、<code>text.muted</code>），让主题切换、深浅色与多端一致变成改一行配置的事。</p>
+            <ul class="points">
+              <li><strong>两层结构</strong>：基础色板（`gray-900`）→ 语义令牌（`bg-surface`），组件代码只消费语义层。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">清理硬编码颜色和圆角，统一改为引用语义化 design tokens，确保深浅色模式与多端风格一致。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t38: optical alignment -->
+    <article id="t38" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 经典案例：圆形里的播放三角形 ▶</span>
+            <div class="seg" id="t38-seg">
+              <button data-val="math">❌ 数学绝对居中 (0px)</button>
+              <button class="active" data-val="opt">✅ 视觉重心居中 (+4px)</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage" style="align-items:center;justify-content:center;">
+              <div class="play-circle">
+                <div class="play-guide" id="t38-guide"></div>
+                <svg id="t38-tri" width="38" height="38" viewBox="0 0 38 38" style="transition:transform .25s ease;">
+                  <polygon points="7,4 33,19 7,34" fill="#0b0d12" />
+                </svg>
+              </div>
+              <div class="controls">
+                <label style="font-size:12px;color:var(--text-muted);cursor:pointer;display:flex;align-items:center;gap:5px;">
+                  <input type="checkbox" id="t38-chk" checked /> 显示几何十字辅助线
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">38 / 63 · VISUAL STABILITY</div>
+            <div class="concept-title-row"><h3>optical alignment</h3><span class="concept-zh">视觉对齐</span></div>
+            <p class="intuition">数学坐标完全居中的不对称图形（如三角形 <code>▶</code>、圆形字母 `O`），<strong>人眼看起来往往是歪的</strong>——必须按视觉重心微调 1–4px。</p>
+            <ul class="points">
+              <li><strong>高频位置</strong>：播放按钮右移 2–4px、带图标按钮的左侧 padding 比右侧略小、超大号标题左边微负缩进与正文对齐。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">给播放图标和带左侧 icon 的胶囊按钮做 optical alignment 微调，让视觉重心而不是纯外接框居中。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t39: concentric radius -->
+    <article id="t39" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 拖动滑块对比：内外同圆角 vs 同心圆角公式</span>
+            <div class="seg" id="t39-seg">
+              <button data-val="same">❌ 内外同圆角 (别扭)</button>
+              <button class="active" data-val="concentric">✅ 同心圆角 (R - P)</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage" style="align-items:center;justify-content:center;">
+              <div id="t39-outer" style="width:240px;background:color-mix(in srgb, var(--accent) 22%, var(--bg-elev));border:2px solid var(--accent);padding:14px;border-radius:26px;">
+                <div id="t39-inner" style="height:72px;background:var(--bg-card);border:1.5px solid var(--text-muted);display:grid;place-items:center;font-family:var(--mono);font-size:12px;">内层卡片</div>
+              </div>
+              <div style="display:flex;gap:12px;align-items:center;font-family:var(--mono);font-size:11.5px;width:100%;">
+                <span>外圆角 R=<strong id="t39-rv">26</strong></span>
+                <input type="range" id="t39-r" min="14" max="38" value="26" style="flex:1;" />
+                <span>间距 P=14 → 内圆角 r=<strong id="t39-iv" style="color:var(--accent);">12</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">39 / 63 · VISUAL STABILITY</div>
+            <div class="concept-title-row"><h3>concentric radius</h3><span class="concept-zh">同心圆角</span></div>
+            <p class="intuition">嵌套圆角矩形如果内外用同一个 `border-radius`，拐角处边距会突然变厚显得非常廉价；<strong>严格遵循 <code>内圆角 = 外圆角 - 内边距</code></strong>，边缘弧度立刻如丝般顺滑。</p>
+            <ul class="points">
+              <li><strong>极简检验法</strong>：仔细盯住角落里的缝隙——同心圆角的缝隙在四边和转角处处处等宽。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">修正嵌套卡片和图片容器的 concentric radius：用 CSS 变量按 innerRadius = outerRadius - padding 自动计算内圆角。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t40: tabular numerals -->
+    <article id="t40" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 盯住下面两组跳动数字：左抖动 vs 右纹丝不动</span>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage">
+              <div class="split-2">
+                <div class="pane" style="align-items:center;justify-content:center;">
+                  <span style="font-size:11px;font-family:var(--mono);color:var(--danger);">❌ proportional-nums (抖动)</span>
+                  <div class="num-display prop-nums" id="t40-bad">00:11.11</div>
+                  <div style="font-size:11px;color:var(--text-dim);">1 比 8 窄，整串数字左右乱颤</div>
+                </div>
+                <div class="pane" style="align-items:center;justify-content:center;border-color:rgba(34,197,94,.4);">
+                  <span style="font-size:11px;font-family:var(--mono);color:var(--success);">✅ tabular-nums (稳如磐石)</span>
+                  <div class="num-display tab-nums" id="t40-good">00:11.11</div>
+                  <div style="font-size:11px;color:var(--text-dim);">每个数字占宽一致，零抖动</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">40 / 63 · VISUAL STABILITY</div>
+            <div class="concept-title-row"><h3>tabular numerals</h3><span class="concept-zh">等宽数字</span></div>
+            <p class="intuition">计时器、实时价格、进度百分比、财务表格里的数字，<strong>只需加一行 <code>font-variant-numeric: tabular-nums</code></strong>，就再也不会左右抽搐，而且列对齐完美工整。</p>
+            <ul class="points">
+              <li><strong>多端写法</strong>：CSS <code>font-variant-numeric: tabular-nums</code>；SwiftUI <code>.monospacedDigit()</code>；Android Compose <code>fontFeatureSettings = "tnum"</code>。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">给所有倒计时、指标数字和表格金额加上 tabular numerals（tabular-nums / monospacedDigit），消除跳动并确保纵向对齐。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t41: information density -->
+    <article id="t41" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 同一份任务列表：按用户场景切换信息密度</span>
+            <div class="seg" id="t41-seg">
+              <button data-val="sparse">低密度 (展示型)</button>
+              <button data-val="bal">均衡</button>
+              <button class="active" data-val="dense">高密度 (专业工作台)</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage" id="t41-box" style="overflow:auto;max-height:220px;"></div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">41 / 63 · VISUAL STABILITY</div>
+            <div class="concept-title-row"><h3>information density</h3><span class="concept-zh">信息密度</span></div>
+            <p class="intuition">不是越“极简大留白”就越高级：<strong>营销落地页要低密度讲故事，而每天盯 8 小时的专业工具（IDE/终端/工单台）需要克制而高效的高密度</strong>。</p>
+            <ul class="points">
+              <li><strong>好高密度 ≠ 杂乱</strong>：通过强对齐、等宽元数据、弱化边框和清晰视觉层级，让一屏装下 3 倍信息却依然透气好扫读。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">这是一个高频专业工作台，请提高 information density：压缩无效留白与卡片嵌套，让用户一屏扫完关键状态与操作。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script src="./assets/common.js"></script>
+  <script>
+    (() => {
+      CRAFT.initShell('05');
+
+      // t34 CLS
+      let t34Mode = 'bad', t34Timer = null;
+      const t34Ad = document.getElementById('t34-ad'), t34Cls = document.getElementById('t34-cls');
+      function resetT34() {
+        clearTimeout(t34Timer);
+        if (t34Mode === 'good') {
+          t34Ad.style.height = '44px'; t34Ad.style.opacity = '.35'; t34Ad.style.borderWidth = '1px';
+          t34Ad.textContent = '（已预留 44px 横幅骨架占位）';
+          t34Cls.textContent = 'CLS: 0.00 ✅'; t34Cls.style.color = 'var(--success)';
+        } else {
+          t34Ad.style.height = '0'; t34Ad.style.opacity = '0'; t34Ad.style.borderWidth = '0';
+          t34Cls.textContent = '待触发…'; t34Cls.style.color = 'var(--text-dim)';
+        }
+      }
+      CRAFT.bindSeg('t34-seg', v => { t34Mode = v; resetT34(); });
+      document.getElementById('t34-run').addEventListener('click', () => {
+        resetT34();
+        t34Timer = setTimeout(() => {
+          t34Ad.style.height = '44px'; t34Ad.style.opacity = '1'; t34Ad.style.borderWidth = '1px';
+          t34Ad.textContent = t34Mode === 'good' ? '📢 推广横幅加载完毕（下方按钮纹丝不动！）' : '📢 推广横幅突然顶下来！（下方按钮瞬间位移！）';
+          t34Cls.textContent = t34Mode === 'good' ? 'CLS: 0.00 ✅' : 'CLS: 0.38 ❌ 严重跳动';
+          t34Cls.style.color = t34Mode === 'good' ? 'var(--success)' : 'var(--danger)';
+        }, 500);
+      });
+      resetT34();
+
+      // t35 stable identity
+      let t35Mode = 'idx';
+      let t35Items = [{ id: 'a', name: '香蕉' }, { id: 'b', name: '苹果' }];
+      let t35DomState = new Map();
+      function renderT35() {
+        const box = document.getElementById('t35-list');
+        // Snapshot current inputs before rerender
+        const curInputs = [...box.querySelectorAll('input')];
+        if (curInputs.length) {
+          curInputs.forEach((inp, i) => {
+            const k = t35Mode === 'idx' ? String(i) : inp.dataset.id;
+            t35DomState.set(k, inp.value);
+          });
+        }
+        box.innerHTML = t35Items.map((it, i) => {
+          const k = t35Mode === 'idx' ? String(i) : it.id;
+          const val = t35DomState.get(k) || (it.id === 'a' && !curInputs.length ? '买 2 斤' : '');
+          return `<div class="pane" style="flex-direction:row;justify-content:space-between;align-items:center;padding:6px 10px;">
+            <span style="font-size:12.5px;"><strong>${it.name}</strong> <code style="font-size:10px;opacity:.6">key=${k}</code></span>
+            <input class="mini-input" data-id="${it.id}" value="${val}" placeholder="备注…" style="width:130px;" />
+          </div>`;
+        }).join('');
+      }
+      CRAFT.bindSeg('t35-seg', v => { t35Mode = v; t35DomState.clear(); t35Items = [{ id: 'a', name: '香蕉' }, { id: 'b', name: '苹果' }]; renderT35(); });
+      document.getElementById('t35-prepend').addEventListener('click', () => {
+        t35Items.unshift({ id: 'm' + Date.now(), name: '芒果' });
+        renderT35();
+        document.getElementById('t35-msg').textContent = t35Mode === 'idx'
+          ? '😱 看！填给「香蕉」的备注「买 2 斤」因为复用 key=0 错位跑到「芒果」行去了！'
+          : '✅ 稳定 ID 当 key：「买 2 斤」稳稳跟着「香蕉」一起下移！';
+      });
+      document.getElementById('t35-reset').addEventListener('click', () => {
+        t35DomState.clear(); t35Items = [{ id: 'a', name: '香蕉' }, { id: 'b', name: '苹果' }]; renderT35();
+      });
+      renderT35();
+
+      // t36 visual hierarchy
+      function renderT36(m) {
+        const b = document.getElementById('t36-box');
+        if (m === 'flat') {
+          b.innerHTML = `<div class="pane" style="font-size:13px;gap:6px;">
+            <div>PRO 团队版</div><div>每月 199 元</div><div>包含无限项目、优先支持和 SSO 登录</div>
+            <div class="controls"><button class="btn">查看文档</button><button class="btn">立即升级</button></div>
+          </div>`;
+        } else {
+          b.innerHTML = `<div class="pane" style="gap:8px;">
+            <div style="font-family:var(--mono);font-size:10.5px;color:var(--accent);font-weight:700;letter-spacing:.06em;">PRO 团队版</div>
+            <div style="display:flex;align-items:baseline;gap:4px;"><strong style="font-size:28px;line-height:1;">¥199</strong><span style="font-size:12px;color:var(--text-dim);">/ 月</span></div>
+            <div style="font-size:12.5px;color:var(--text-muted);">包含无限项目、优先支持与企业级 SSO 登录。</div>
+            <div class="controls" style="margin-top:4px;"><button class="btn btn-primary">立即升级</button><button class="btn" style="border-color:transparent;color:var(--text-muted);">查看文档</button></div>
+          </div>`;
+        }
+      }
+      CRAFT.bindSeg('t36-seg', renderT36); renderT36('clear');
+
+      // t37 design tokens
+      const tokens = {
+        rose: ['#fb7185', 'rgba(251,113,133,0.16)'],
+        sky: ['#38bdf8', 'rgba(56,189,248,0.16)'],
+        mint: ['#34d399', 'rgba(52,211,153,0.16)'],
+      };
+      function applyT37(k) {
+        const [c, bg] = tokens[k];
+        document.getElementById('t37-b1').style.background = c;
+        const badge = document.getElementById('t37-badge');
+        badge.style.background = bg; badge.style.color = c;
+        document.getElementById('t37-link').style.color = c;
+        document.getElementById('t37-code').textContent = `--color-accent: ${c};  /* 仅改 1 处令牌，按钮/徽章/链接全部自动同步 */`;
+      }
+      CRAFT.bindSeg('t37-seg', applyT37); applyT37('rose');
+
+      // t38 optical alignment
+      const t38Tri = document.getElementById('t38-tri');
+      CRAFT.bindSeg('t38-seg', v => { t38Tri.style.transform = v === 'opt' ? 'translateX(4px)' : 'translateX(0px)'; });
+      t38Tri.style.transform = 'translateX(4px)';
+      document.getElementById('t38-chk').addEventListener('change', e => {
+        document.getElementById('t38-guide').style.display = e.target.checked ? 'block' : 'none';
+      });
+
+      // t39 concentric radius
+      let t39Mode = 'concentric';
+      const t39R = document.getElementById('t39-r');
+      function updateT39() {
+        const R = Number(t39R.value), P = 14;
+        const r = t39Mode === 'concentric' ? Math.max(0, R - P) : R;
+        document.getElementById('t39-outer').style.borderRadius = R + 'px';
+        document.getElementById('t39-inner').style.borderRadius = r + 'px';
+        document.getElementById('t39-rv').textContent = R;
+        document.getElementById('t39-iv').textContent = r;
+      }
+      CRAFT.bindSeg('t39-seg', v => { t39Mode = v; updateT39(); });
+      t39R.addEventListener('input', updateT39); updateT39();
+
+      // t40 tabular numerals (visibility-paused when offscreen)
+      let t40Start = performance.now();
+      const isT40Vis = CRAFT.observeVisibility(document.getElementById('t40'));
+      function tickT40(now) {
+        if (isT40Vis() && !CRAFT.state.reducedMotion) {
+          const s = ((now - t40Start) / 1000) % 60;
+          const str = `00:${s.toFixed(2).padStart(5, '0')}`;
+          document.getElementById('t40-bad').textContent = str;
+          document.getElementById('t40-good').textContent = str;
+        }
+        requestAnimationFrame(tickT40);
+      }
+      requestAnimationFrame(tickT40);
+
+      // t41 information density
+      const rows41 = [
+        ['QT-301', '修复弱网重连竞态', 'P0', '进行中'],
+        ['QT-302', '快捷栏手势宽限期', 'P1', '审核中'],
+        ['QT-303', '支持等宽数字渲染', 'P2', '待处理'],
+        ['QT-304', '补充空状态引导模板', 'P2', '已完成'],
+        ['QT-305', '优化 P99 首屏加载', 'P1', '进行中'],
+      ];
+      function renderT41(m) {
+        const box = document.getElementById('t41-box');
+        if (m === 'sparse') {
+          box.innerHTML = rows41.slice(0, 2).map(r => `<div class="pane" style="padding:16px;gap:8px;"><div style="font-size:11px;color:var(--text-dim);">${r[0]}</div><strong style="font-size:15px;">${r[1]}</strong><div style="font-size:12px;color:var(--text-muted);">优先级 ${r[2]} · ${r[3]}</div></div>`).join('');
+        } else if (m === 'bal') {
+          box.innerHTML = rows41.slice(0, 4).map(r => `<div class="pane" style="flex-direction:row;justify-content:space-between;padding:9px 12px;font-size:12.5px;"><span><code style="opacity:.65;margin-right:6px;">${r[0]}</code>${r[1]}</span><span style="color:var(--text-muted);">${r[3]}</span></div>`).join('');
+        } else {
+          box.innerHTML = rows41.map(r => `<div style="display:grid;grid-template-columns:62px 1fr 34px 52px;gap:8px;align-items:center;padding:5px 8px;border-bottom:1px solid var(--border);font-size:12px;"><span style="font-family:var(--mono);color:var(--text-dim);">${r[0]}</span><strong style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${r[1]}</strong><span style="font-family:var(--mono);color:var(--accent);">${r[2]}</span><span style="font-size:11px;color:var(--text-muted);text-align:right;">${r[3]}</span></div>`).join('');
+        }
+      }
+      CRAFT.bindSeg('t41-seg', renderT41); renderT41('dense');
+    })();
+  </script>
+</body>
+</html>

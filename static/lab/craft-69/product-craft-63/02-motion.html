@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>02 · 动效与物理手感 — 63 个产品打磨词</title>
+  <link rel="stylesheet" href="./assets/common.css" />
+  <style>
+    .origin-stage {
+      position: relative; height: 215px; padding: 14px; display: flex; flex-direction: column;
+      justify-content: space-between; background: var(--bg);
+    }
+    .origin-row { display: flex; justify-content: space-between; }
+    .popover-demo {
+      position: absolute; width: 170px; padding: 10px 12px; border-radius: 10px;
+      background: var(--bg-elev); border: 1px solid var(--accent);
+      box-shadow: 0 12px 30px rgba(0,0,0,.4); font-size: 12px;
+      opacity: 0; transform: scale(0.75); pointer-events: none;
+      transition: transform 0.28s cubic-bezier(.16,1,.3,1), opacity 0.2s ease;
+    }
+    .popover-demo.open { opacity: 1; transform: scale(1); pointer-events: auto; }
+    .rubber-wrap {
+      height: 215px; overflow: hidden; position: relative; background: var(--bg);
+      padding: 12px; user-select: none; cursor: grab;
+    }
+    .rubber-wrap:active { cursor: grabbing; }
+    .rubber-list { display: flex; flex-direction: column; gap: 6px; will-change: transform; }
+    .rubber-item {
+      padding: 8px 12px; border-radius: 8px; background: var(--bg-elev);
+      border: 1px solid var(--border); font-size: 12.5px; display: flex; justify-content: space-between;
+    }
+    .juice-btn {
+      padding: 11px 22px; border-radius: 12px; border: none; font-weight: 800; font-size: 14px;
+      background: var(--accent); color: #1b1102; cursor: pointer; position: relative;
+      transition: transform 0.12s cubic-bezier(.16,1,.3,1);
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="chapter-hero">
+      <div class="eyebrow">CHAPTER 02 / 08 · MOTION &amp; TACTILE PHYSICS</div>
+      <h1>动效与物理手感</h1>
+      <p>好的动效不是“炫技装饰”，而是<strong>交代空间关系、表达物理质感，且绝不挡用户的路</strong>。</p>
+      <div class="term-chips">
+        <a class="term-chip" href="#t9">frequency-gated motion</a>
+        <a class="term-chip" href="#t10">ease-out vs ease-in</a>
+        <a class="term-chip" href="#t11">interruptible animation</a>
+        <a class="term-chip" href="#t12">spatial continuity / transform-origin</a>
+        <a class="term-chip" href="#t13">rubber-banding</a>
+        <a class="term-chip" href="#t14">reduced motion</a>
+        <a class="term-chip" href="#t15">hitstop / juice</a>
+      </div>
+    </section>
+
+    <!-- t9: frequency-gated motion -->
+    <article id="t9" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 连续狂点下方切换按钮，感受高频操作的折磨 vs 丝滑</span>
+            <div class="seg" id="t9-seg">
+              <button data-val="always">每次都 450ms 炫酷动画</button>
+              <button class="active" data-val="gated">频次门控 (高频自动归零)</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage">
+              <div class="pane" style="min-height:110px;justify-content:center;align-items:center;overflow:hidden;">
+                <div id="t9-card" style="padding:12px 18px;border-radius:10px;background:color-mix(in srgb, var(--accent) 16%, var(--bg-card));border:1px solid var(--accent);font-weight:700;font-size:15px;">任务卡片 #1</div>
+              </div>
+              <div class="hud-line" id="t9-hud">连续快速点「下一条」5 次以上，观察动画时长如何自适应衰减！</div>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="btn btn-primary" id="t9-next">下一条 (狂点我!)</button>
+            <span id="t9-dur" style="font-family:var(--mono);font-size:11.5px;color:var(--accent);margin-left:auto;">当前动画耗时: 320ms</span>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">09 / 63 · MOTION</div>
+            <div class="concept-title-row"><h3>frequency-gated motion</h3><span class="concept-zh">频次门控动效</span></div>
+            <p class="intuition"><strong>用户每天只见一次的动画可以华丽；用户每分钟按 20 次的操作必须近乎零延迟。</strong></p>
+            <ul class="points">
+              <li><strong>黄金法则</strong>：动效时长应当与操作频率成反比——引导页/支付成功 400ms 很爽，但切 Tab、打开命令面板、键盘上下移动超过 100ms 就会让人抓狂。</li>
+              <li><strong>进阶技巧</strong>：检测连续输入节奏，一旦进入连点模式自动把过渡压到 0–50ms。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">按 frequency-gated motion 原则分级动效：键盘导航与高频切换去掉过渡动画（≤60ms），只给低频重要状态切换保留柔和动效。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t10: ease-out vs ease-in -->
+    <article id="t10" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 三条时间曲线同场起跑（完全相同的 650ms）</span>
+            <button class="btn btn-primary" id="t10-run">重播起跑</button>
+          </div>
+          <div class="stage-viewport">
+            <canvas id="canvas-t10"></canvas>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">10 / 63 · MOTION</div>
+            <div class="concept-title-row"><h3>ease-out vs ease-in</h3><span class="concept-zh">缓出 vs 缓入曲线</span></div>
+            <p class="intuition"><strong>入场永远用 <code>ease-out</code>（快起慢停）</strong>，退场才用 <code>ease-in</code>（慢起快走）——起步快让系统显得无比跟手。</p>
+            <ul class="points">
+              <li><strong>为什么入场忌用 ease-in</strong>：<code>ease-in</code> 开头像拖着铅球慢慢加速，用户会误以为按钮卡了 150ms 才响应。</li>
+              <li><strong>经典曲线</strong>：入场 <code>cubic-bezier(0.16, 1, 0.3, 1)</code>，退场更快（约为入场时长的 70%）。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">把所有弹窗、抽屉的入场曲线从 linear/ease-in 改为强 ease-out（如 cubic-bezier(0.16,1,0.3,1)），退场改用更短的 ease-in。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t11: interruptible animation -->
+    <article id="t11" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 在画布任意位置快速乱点，测试中途变向！</span>
+            <div class="seg" id="t11-seg">
+              <button data-val="locked">❌ 不可打断 (必须播完)</button>
+              <button class="active" data-val="spring">✅ 弹簧可打断 (保速度)</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <canvas id="canvas-t11" style="cursor:crosshair;"></canvas>
+          </div>
+          <div class="controls">
+            <span id="t11-hud" style="font-family:var(--mono);font-size:11.5px;color:var(--text-muted);">在上方画布不同角落快速连点，对比锁死 vs 丝滑中途折返</span>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">11 / 63 · MOTION</div>
+            <div class="concept-title-row"><h3>interruptible animation</h3><span class="concept-zh">可打断动画</span></div>
+            <p class="intuition">用户在动画播到一半时改变主意（比如刚打开抽屉就马上点关闭），<strong>界面必须立刻继承当前速度折返，绝不能锁死输入或生硬瞬移</strong>。</p>
+            <ul class="points">
+              <li><strong>技术秘诀</strong>：基于时间曲线的 <code>keyframes</code> 很难平滑中断；基于物理的<strong>弹簧动画（Spring Physics）</strong>天然保留位置与初速度，随时可无缝改目标。</li>
+              <li><strong>标杆案例</strong>：iOS 桌面 App 打开到一半立刻上滑退回，全程丝毫不卡顿。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">把这个抽屉/浮层做成 interruptible animation（使用弹簧物理而非锁死状态的固定时长动画），确保半途反手操作立刻平滑折返。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t12: spatial continuity / transform-origin -->
+    <article id="t12" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 点击四个角落的按钮，观察浮层从哪“长出来”</span>
+            <div class="seg" id="t12-seg">
+              <button data-val="center">❌ 永远从屏幕正中弹出</button>
+              <button class="active" data-val="origin">✅ 从点击源生长 (transform-origin)</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="origin-stage" id="t12-stage">
+              <div class="origin-row">
+                <button class="btn" data-pos="tl">左上菜单 ▾</button>
+                <button class="btn" data-pos="tr">右上通知 ▾</button>
+              </div>
+              <div class="popover-demo" id="t12-pop">
+                <strong id="t12-pop-t">快捷菜单</strong>
+                <div style="color:var(--text-muted);font-size:11.5px;margin-top:4px;">眼睛能一眼追踪它的出处与归处。</div>
+              </div>
+              <div class="origin-row">
+                <button class="btn" data-pos="bl">左下设置 ▴</button>
+                <button class="btn" data-pos="br">右下帮助 ▴</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">12 / 63 · MOTION</div>
+            <div class="concept-title-row"><h3>spatial continuity / transform-origin</h3><span class="concept-zh">空间连续性与变换原点</span></div>
+            <p class="intuition">元素从哪里触发就从哪里展开、收起时再缩回哪里——<strong>让用户的大脑无需重新建立空间坐标系</strong>。</p>
+            <ul class="points">
+              <li><strong>立竿见影的 CSS 细节</strong>：下拉菜单把 <code>transform-origin</code> 设为 <code>top left</code> / <code>top right</code>，而不是默认的 <code>center</code>，质感立刻提升一个档次。</li>
+              <li><strong>进阶</strong>：Shared Element Transition / View Transitions API（缩略图直接放大成详情大图）。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">检查所有 popover 和菜单的 spatial continuity：把 transform-origin 锚定到触发按钮方向，避免凭空从屏幕中心缩放。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t13: rubber-banding -->
+    <article id="t13" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 用鼠标上下拖拽列表越界（或点按钮模拟）</span>
+            <div class="seg" id="t13-seg">
+              <button data-val="hard">❌ 硬撞墙 (无回弹)</button>
+              <button class="active" data-val="rubber">✅ 橡皮筋阻尼回弹</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="rubber-wrap" id="t13-wrap">
+              <div class="rubber-list" id="t13-list">
+                <div class="rubber-item"><span>📩 收件箱顶部边界</span><span style="color:var(--accent);font-family:var(--mono);font-size:11px;">向下拖拽越界 ↓</span></div>
+                <div class="rubber-item"><span>Design Review 纪要</span><span style="color:var(--text-dim);font-size:11px;">10:24</span></div>
+                <div class="rubber-item"><span>iOS TestFlight 构建就绪</span><span style="color:var(--text-dim);font-size:11px;">09:12</span></div>
+                <div class="rubber-item"><span>每周指标周报</span><span style="color:var(--text-dim);font-size:11px;">昨天</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="controls">
+            <button class="btn btn-primary" id="t13-sim">模拟用力下拉越界</button>
+            <span id="t13-hud" style="font-family:var(--mono);font-size:11.5px;color:var(--text-muted);margin-left:auto;">位移: 0px (阻尼比渐增)</span>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">13 / 63 · MOTION</div>
+            <div class="concept-title-row"><h3>rubber-banding</h3><span class="concept-zh">橡皮筋阻尼回弹</span></div>
+            <p class="intuition">滚到列表尽头时不是生硬卡死，而是<strong>越用力拉阻力越大（非线性衰减），松手后顺滑弹回原位</strong>——用物理触感温柔告诉你“到头了”。</p>
+            <ul class="points">
+              <li><strong>经典公式</strong>：Apple 常用的阻尼函数 <code>(1 - 1 / (x * c / d + 1)) * d</code>，越拉越吃力，永远不会无限脱节。</li>
+              <li><strong>适用处</strong>：滚动容器边界、底部 Sheet 拖拽越界、滑块越界微反馈。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">给这个可拖拽 Bottom Sheet 的顶部越界加上 rubber-banding 非线性阻尼和松手弹簧复位，替代生硬的边界截断。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t14: reduced motion -->
+    <article id="t14" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 对比全位移缩放 vs 无障碍柔和淡入</span>
+            <div class="seg" id="t14-seg">
+              <button data-val="full">标准动效 (位移+缩放)</button>
+              <button class="active" data-val="reduced">Reduced Motion (原地淡入)</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <div class="pad-stage" style="align-items:center;justify-content:center;">
+              <div id="t14-card" style="width:230px;padding:14px;border-radius:12px;background:var(--bg-elev);border:1px solid var(--accent);text-align:center;">
+                <strong>✨ 通知卡片</strong>
+                <div style="font-size:12px;color:var(--text-muted);margin-top:4px;">保留清晰状态变化，去掉眩晕位移</div>
+              </div>
+              <button class="btn btn-primary" id="t14-replay">重播切换效果</button>
+            </div>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">14 / 63 · MOTION</div>
+            <div class="concept-title-row"><h3>reduced motion</h3><span class="concept-zh">减少动态效果</span></div>
+            <p class="intuition">大面积位移、视差滚动和缩放闪烁会让前庭敏感用户头晕。<strong>尊重 <code>prefers-reduced-motion</code> 不是删光所有反馈，而是把“空间移动”替换成“原地淡入淡出”</strong>。</p>
+            <ul class="points">
+              <li><strong>常见误区</strong>：把所有 transition 一刀切设成 `0ms`，导致状态切换过于突兀；优雅做法是保留 150ms 的 `opacity` 过渡。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">为所有位移动效补充 prefers-reduced-motion: reduce 媒体查询，降级为原地 opacity 渐变而非粗暴移除反馈。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- t15: hitstop / juice -->
+    <article id="t15" class="concept-card">
+      <div class="concept-grid">
+        <div class="stage-col">
+          <div class="stage-header">
+            <span class="stage-badge"><span class="live-dot"></span> 点击按钮对比“干涩功能” vs “有果汁感的微交互”</span>
+            <div class="seg" id="t15-seg">
+              <button data-val="dry">干涩基础版</button>
+              <button class="active" data-val="juicy">Juicy 满血版 (微顿+回弹+粒子)</button>
+            </div>
+          </div>
+          <div class="stage-viewport">
+            <canvas id="canvas-t15"></canvas>
+            <div style="position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;">
+              <button class="juice-btn" id="t15-btn" style="pointer-events:auto;">完成任务 ✓</button>
+            </div>
+          </div>
+          <div class="controls">
+            <span id="t15-hud" style="font-family:var(--mono);font-size:11.5px;color:var(--text-muted);">点上方按钮体验：极短压缩顿帧(50ms) + 弹性回弹 + 庆祝粒子</span>
+          </div>
+        </div>
+        <div class="info-col">
+          <div>
+            <div class="concept-num">15 / 63 · MOTION</div>
+            <div class="concept-title-row"><h3>hitstop / juice</h3><span class="concept-zh">顿帧与交互果汁感</span></div>
+            <p class="intuition"><strong>Juice（果汁感）</strong>是指在不改变核心逻辑的前提下，通过按压微缩、极短顿帧、弹簧回弹、粒子与音效/震动叠加出的“一捏就爆汁的爽快反馈”。</p>
+            <ul class="points">
+              <li><strong>克制使用</strong>：把 Juice 留给<strong>值得庆祝的里程碑动作</strong>（完成清单、发版成功、通关连胜），切忌每个普通按钮都撒彩带。</li>
+            </ul>
+          </div>
+          <div class="prompt-box">
+            <div><span class="prompt-label">How to ask for it</span><span class="prompt-text">给“发布成功/完成今日全部任务”这个里程碑动作加一点克制的 juice（按压微顿 50ms + 弹性勾选 + 轻量粒子）。</span></div>
+            <button class="copy-btn">复制</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <script src="./assets/common.js"></script>
+  <script>
+    (() => {
+      CRAFT.initShell('02');
+
+      // t9 frequency-gated motion
+      let t9Mode = 'gated', t9Count = 1, t9LastClick = 0, t9Streak = 0;
+      CRAFT.bindSeg('t9-seg', v => { t9Mode = v; t9Streak = 0; });
+      document.getElementById('t9-next').addEventListener('click', () => {
+        const now = performance.now();
+        t9Streak = (now - t9LastClick < 650) ? t9Streak + 1 : 0;
+        t9LastClick = now;
+        t9Count++;
+        const dur = t9Mode === 'always' ? 450 : (t9Streak >= 3 ? 0 : (t9Streak >= 1 ? 80 : 300));
+        const card = document.getElementById('t9-card');
+        card.style.transition = 'none';
+        card.style.transform = dur === 0 ? 'none' : 'translateX(36px) scale(0.95)';
+        card.style.opacity = dur === 0 ? '1' : '0.3';
+        card.textContent = `任务卡片 #${t9Count}`;
+        requestAnimationFrame(() => {
+          card.style.transition = dur === 0 ? 'none' : `transform ${dur}ms cubic-bezier(.16,1,.3,1), opacity ${dur}ms ease`;
+          card.style.transform = 'none';
+          card.style.opacity = '1';
+        });
+        document.getElementById('t9-dur').textContent = `当前动画耗时: ${dur}ms (连点 ${t9Streak + 1})`;
+        document.getElementById('t9-hud').textContent = dur === 0
+          ? '⚡ 检测到高频连点！门控自动降为 0ms，丝毫不拖慢手速！'
+          : (t9Mode === 'always' ? '🐌 每次都被 450ms 强制动画拖住，高频切换极其烦躁！' : '低频单次切换保留 300ms 优雅过渡，再快点连按看看变化…');
+      });
+
+      // t10 ease-out vs ease-in
+      const t10Canvas = document.getElementById('canvas-t10');
+      let t10t = 0;
+      document.getElementById('t10-run').addEventListener('click', () => { t10t = 0; });
+
+      // t11 interruptible spring
+      const t11Canvas = document.getElementById('canvas-t11');
+      const t11 = { mode: 'spring', x: 100, y: 110, vx: 0, vy: 0, tx: 360, ty: 110, sx: 100, sy: 110, lockT: 1, trail: [] };
+      CRAFT.bindSeg('t11-seg', v => { t11.mode = v; t11.lockT = 1; });
+      t11Canvas.addEventListener('click', e => {
+        const r = t11Canvas.getBoundingClientRect();
+        const nx = e.clientX - r.left, ny = e.clientY - r.top;
+        if (t11.mode === 'locked' && t11.lockT < 1) {
+          document.getElementById('t11-hud').textContent = '⛔ 不可打断模式：前一段动画还没播完，刚才的点击被吞掉了！';
+          document.getElementById('t11-hud').style.color = 'var(--danger)';
+          return;
+        }
+        t11.sx = t11.x; t11.sy = t11.y; t11.tx = nx; t11.ty = ny; t11.lockT = 0;
+        document.getElementById('t11-hud').textContent = t11.mode === 'spring'
+          ? '✅ 继承当前速度丝滑折返！（可继续在中途疯狂乱点）'
+          : '固定时长 900ms 播放中… 中途点击会被拒绝！';
+        document.getElementById('t11-hud').style.color = t11.mode === 'spring' ? 'var(--success)' : 'var(--warn)';
+      });
+
+      // t12 spatial continuity
+      let t12Mode = 'origin';
+      const t12Pop = document.getElementById('t12-pop');
+      CRAFT.bindSeg('t12-seg', v => { t12Mode = v; t12Pop.classList.remove('open'); });
+      const posMap = {
+        tl: { left: '14px', top: '48px', right: 'auto', bottom: 'auto', origin: 'top left', title: '左上角菜单' },
+        tr: { right: '14px', top: '48px', left: 'auto', bottom: 'auto', origin: 'top right', title: '右上角通知' },
+        bl: { left: '14px', bottom: '48px', right: 'auto', top: 'auto', origin: 'bottom left', title: '左下角设置' },
+        br: { right: '14px', bottom: '48px', left: 'auto', top: 'auto', origin: 'bottom right', title: '右下角帮助' },
+      };
+      document.getElementById('t12-stage').querySelectorAll('button[data-pos]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = posMap[btn.dataset.pos];
+          t12Pop.classList.remove('open');
+          t12Pop.style.left = t12Mode === 'center' ? 'calc(50% - 85px)' : p.left;
+          t12Pop.style.right = t12Mode === 'center' ? 'auto' : p.right;
+          t12Pop.style.top = t12Mode === 'center' ? 'calc(50% - 34px)' : p.top;
+          t12Pop.style.bottom = t12Mode === 'center' ? 'auto' : p.bottom;
+          t12Pop.style.transformOrigin = t12Mode === 'center' ? 'center center' : p.origin;
+          document.getElementById('t12-pop-t').textContent = p.title;
+          requestAnimationFrame(() => t12Pop.classList.add('open'));
+        });
+      });
+
+      // t13 rubber-banding
+      let t13Mode = 'rubber', t13Drag = false, t13StartY = 0, t13Offset = 0;
+      const t13Wrap = document.getElementById('t13-wrap'), t13List = document.getElementById('t13-list'), t13Hud = document.getElementById('t13-hud');
+      CRAFT.bindSeg('t13-seg', v => { t13Mode = v; });
+      function rubber(x, d = 95) { return (1 - 1 / (Math.abs(x) * 0.55 / d + 1)) * d * Math.sign(x); }
+      function setRubberY(raw) {
+        const y = t13Mode === 'hard' ? 0 : rubber(raw);
+        t13Offset = y;
+        t13List.style.transition = 'none';
+        t13List.style.transform = `translateY(${y.toFixed(1)}px)`;
+        t13Hud.textContent = t13Mode === 'hard' ? `拉动 ${Math.round(raw)}px → 硬截断 0px` : `手拉 ${Math.round(raw)}px → 阻尼位移 ${Math.round(y)}px`;
+      }
+      function releaseRubber() {
+        t13Drag = false;
+        t13List.style.transition = 'transform 0.45s cubic-bezier(.16,1,.3,1)';
+        t13List.style.transform = 'translateY(0)';
+        t13Hud.textContent = '松手弹性回弹复位！';
+      }
+      t13Wrap.addEventListener('pointerdown', e => { t13Drag = true; t13StartY = e.clientY; t13Wrap.setPointerCapture(e.pointerId); });
+      t13Wrap.addEventListener('pointermove', e => { if (t13Drag) setRubberY(e.clientY - t13StartY); });
+      t13Wrap.addEventListener('pointerup', releaseRubber);
+      document.getElementById('t13-sim').addEventListener('click', () => {
+        let p = 0;
+        const iv = setInterval(() => {
+          p += 18;
+          setRubberY(p);
+          if (p >= 180) { clearInterval(iv); setTimeout(releaseRubber, 140); }
+        }, 16);
+      });
+
+      // t14 reduced motion
+      let t14Mode = 'reduced';
+      function playT14() {
+        const c = document.getElementById('t14-card');
+        c.style.transition = 'none';
+        c.style.opacity = '0';
+        c.style.transform = t14Mode === 'full' ? 'translateY(34px) scale(0.84) rotate(-3deg)' : 'none';
+        requestAnimationFrame(() => {
+          c.style.transition = t14Mode === 'full' ? 'all 0.48s cubic-bezier(.16,1,.3,1)' : 'opacity 0.22s ease';
+          c.style.opacity = '1';
+          c.style.transform = 'none';
+        });
+      }
+      CRAFT.bindSeg('t14-seg', v => { t14Mode = v; playT14(); });
+      document.getElementById('t14-replay').addEventListener('click', playT14);
+
+      // t15 hitstop / juice
+      let t15Mode = 'juicy';
+      const t15Canvas = document.getElementById('canvas-t15');
+      const t15Particles = [];
+      let t15Ring = 0;
+      CRAFT.bindSeg('t15-seg', v => { t15Mode = v; });
+      document.getElementById('t15-btn').addEventListener('click', e => {
+        const btn = e.currentTarget;
+        if (t15Mode === 'dry') {
+          btn.textContent = '已完成';
+          setTimeout(() => btn.textContent = '完成任务 ✓', 600);
+          return;
+        }
+        // Hitstop compression 55ms -> spring pop + particles
+        btn.style.transform = 'scale(0.9)';
+        setTimeout(() => {
+          btn.style.transform = 'scale(1.08)';
+          t15Ring = 1;
+          const r = t15Canvas.getBoundingClientRect();
+          const cx = r.width / 2, cy = r.height / 2;
+          const colors = ['#f59e0b', '#38bdf8', '#22c55e', '#fb7185', '#a78bfa'];
+          for (let i = 0; i < 24; i++) {
+            const ang = (i / 24) * Math.PI * 2 + Math.random() * 0.2;
+            const sp = 90 + Math.random() * 170;
+            t15Particles.push({ x: cx, y: cy, vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp - 35, life: 0.75, color: colors[i % colors.length] });
+          }
+          setTimeout(() => { btn.style.transform = 'scale(1)'; }, 120);
+        }, 55);
+      });
+
+      // Master RAF loop for Chapter 02 (visibility-aware + light/dark tokens)
+      const isT10Vis = CRAFT.observeVisibility(t10Canvas, { onEnter: () => { t10t = 0; } });
+      const isT11Vis = CRAFT.observeVisibility(t11Canvas);
+      const isT15Vis = CRAFT.observeVisibility(t15Canvas);
+      CRAFT.observeVisibility(document.getElementById('t14'), { onEnter: playT14 });
+
+      let last = performance.now();
+      function loop(now) {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
+        const C = CRAFT.themeColors();
+
+        // t10 curves
+        if (isT10Vis()) {
+          const { ctx, w, h } = CRAFT.setupHiDPI(t10Canvas);
+          if (!CRAFT.state.reducedMotion) { t10t += dt; if (t10t > 1.7) t10t = 0; }
+          const p = Math.min(1, t10t / 0.65);
+          ctx.clearRect(0, 0, w, h);
+          const rows = [
+            { name: 'ease-out (入场首选 · 快起慢停)', fn: x => 1 - Math.pow(1 - x, 3), y: 55, color: C.success },
+            { name: 'linear (匀速 · 机械生硬)', fn: x => x, y: 118, color: C.muted },
+            { name: 'ease-in (慢起快走 · 入场显迟钝)', fn: x => x * x * x, y: 180, color: C.danger },
+          ];
+          rows.forEach(r => {
+            ctx.fillStyle = r.color; ctx.font = '600 11px ui-monospace, monospace';
+            ctx.fillText(r.name, 16, r.y - 16);
+            ctx.strokeStyle = C.track; ctx.lineWidth = 2;
+            ctx.beginPath(); ctx.moveTo(18, r.y); ctx.lineTo(w - 28, r.y); ctx.stroke();
+            const x = 18 + r.fn(p) * (w - 46);
+            ctx.fillStyle = r.color;
+            ctx.beginPath(); ctx.arc(x, r.y, 10, 0, Math.PI * 2); ctx.fill();
+          });
+        }
+
+        // t11 spring
+        if (isT11Vis()) {
+          const { ctx, w, h } = CRAFT.setupHiDPI(t11Canvas);
+          if (t11.mode === 'spring') {
+            const k = 160, d = 16;
+            const ax = (t11.tx - t11.x) * k - t11.vx * d;
+            const ay = (t11.ty - t11.y) * k - t11.vy * d;
+            t11.vx += ax * dt; t11.vy += ay * dt;
+            t11.x += t11.vx * dt; t11.y += t11.vy * dt;
+          } else if (t11.lockT < 1) {
+            t11.lockT = Math.min(1, t11.lockT + dt / 0.9);
+            const e = 1 - Math.pow(1 - t11.lockT, 2);
+            t11.x = t11.sx + (t11.tx - t11.sx) * e;
+            t11.y = t11.sy + (t11.ty - t11.sy) * e;
+          }
+          t11.trail.push({ x: t11.x, y: t11.y });
+          if (t11.trail.length > 24) t11.trail.shift();
+
+          ctx.clearRect(0, 0, w, h);
+          ctx.strokeStyle = C.isLight ? 'rgba(217,119,6,0.4)' : 'rgba(245,158,11,0.35)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          t11.trail.forEach((pt, i) => i ? ctx.lineTo(pt.x, pt.y) : ctx.moveTo(pt.x, pt.y));
+          ctx.stroke();
+
+          ctx.strokeStyle = C.axis; ctx.setLineDash([4, 3]);
+          ctx.beginPath(); ctx.arc(t11.tx, t11.ty, 14, 0, Math.PI * 2); ctx.stroke();
+          ctx.setLineDash([]);
+
+          ctx.fillStyle = t11.mode === 'spring' ? C.accent : C.danger;
+          ctx.beginPath(); ctx.arc(t11.x, t11.y, 13, 0, Math.PI * 2); ctx.fill();
+        }
+
+        // t15 juice particles
+        if (isT15Vis()) {
+          const { ctx, w, h } = CRAFT.setupHiDPI(t15Canvas);
+          ctx.clearRect(0, 0, w, h);
+          if (t15Ring > 0) {
+            t15Ring = Math.max(0, t15Ring - dt * 2.5);
+            ctx.globalAlpha = t15Ring;
+            ctx.strokeStyle = C.accent; ctx.lineWidth = 3;
+            ctx.beginPath(); ctx.arc(w / 2, h / 2, 42 + (1 - t15Ring) * 70, 0, Math.PI * 2); ctx.stroke();
+            ctx.globalAlpha = 1;
+          }
+          for (let i = t15Particles.length - 1; i >= 0; i--) {
+            const p = t15Particles[i];
+            p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 380 * dt; p.life -= dt;
+            if (p.life <= 0) { t15Particles.splice(i, 1); continue; }
+            ctx.globalAlpha = Math.min(1, p.life * 1.8);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x - 3, p.y - 3, 6, 6);
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
