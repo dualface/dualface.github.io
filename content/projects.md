@@ -21,6 +21,10 @@ Control the coding agents on your computer from your phone. Smooth terminal and 
 
 An agent skill based on ASD-STE100 (Simplified Technical English), a strict writing standard used in aerospace and other industries. It makes agents report their work results in clear, precise and unambiguous Chinese.
 
+### [Gunship](/projects/gunship/) (in Chinese)
+
+A browser-playable AC-130 thermal-imaging gunship shooter built with a custom WebGL FLIR renderer and PixiJS. Switch between 25mm, 40mm, and 105mm cannons and white-hot/black-hot optics across 15 missions—from convoy escorts and base defense to rail escort. Works on desktop and mobile browsers.
+
 ### An indie game
 
 I'm building an indie game with the help of AI agents. I hope to share it with you soon.

@@ -21,6 +21,10 @@ ShowPostNavLinks = false
 
 借鉴航空与工业界严谨的 ASD-STE100（Simplified Technical English，简化技术英语）原则，约束 Agent 用清晰、严密且无歧义的中文汇报工作结果。
 
+### [白热防线（Gunship）](/projects/gunship/)
+
+一款直接在浏览器里游玩的 AC-130 热成像炮艇射击游戏，基于自研 WebGL 热成像渲染与 PixiJS 框架打造。切换 25mm、40mm 与 105mm 三门火炮及白热/黑热视角，体验包含新手引导、车队护送、阵地防守与列车护送在内的 15 个关卡，支持桌面端与手机浏览器。
+
 ### 一款独立游戏
 
 正在借助 AI Agent 开发一款独立游戏，希望能够早日与大家见面。
